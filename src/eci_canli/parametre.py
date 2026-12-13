@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
 # Kaynak: sentiment-eci (yeni; araştırma karşılığı yok) @ ea200e3; değiştirirken eşdeğerlik testini güncelle
 """canli-parametre.json: şema, yazma ve okuma (tasarım notu §2, §4).
 
@@ -18,6 +18,7 @@ ALANLAR = ("surum_sema", "yontem_surum", "arastirma_commit", "model", "model_rev
            "basliklar_acik", "dogrulama", "skorlama", "filtreler")
 SECIM_ANAHTARLARI = ("ekonomi_anahtar", "ekonomi_dislama")
 FILTRE_ANAHTARLARI = ("sablon", "yabanci", "notr_yarim")
+LISTE_FILTRELERI = ("sablon", "yabanci", "konu_disi")  # konu_disi isteğe bağlı (v4)
 SKORLAMA_ANAHTARLARI = ("batch_size", "torch_threads", "siralama", "max_len")
 
 
@@ -112,10 +113,10 @@ def dogrula(p: dict) -> dict:
     if s["siralama"] != "uzunluk_kararli":
         raise ParametreHatasi("skorlama.siralama 'uzunluk_kararli' olmalı")
     f = p["filtreler"]
-    if not isinstance(f, dict) or set(f) != set(FILTRE_ANAHTARLARI):
+    if not isinstance(f, dict) or set(f) - {"konu_disi"} != set(FILTRE_ANAHTARLARI):
         raise ParametreHatasi(f"filtreler yalnız {{{', '.join(FILTRE_ANAHTARLARI)}}} içermeli")
-    for k in ("sablon", "yabanci"):
-        if f[k] is not None:
+    for k in LISTE_FILTRELERI:
+        if f.get(k) is not None:
             _sha(f[k], f"filtreler.{k}")
     if not 0.0 <= _sayi(f, "notr_yarim", "filtreler.") < 0.5:
         raise ParametreHatasi("filtreler.notr_yarim [0, 0,5) aralığında olmalı")

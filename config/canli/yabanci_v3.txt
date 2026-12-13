@@ -1,0 +1,672 @@
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
+# v3 — 2026-12-13; canli-baslik-v3 için ikinci tur: 2026-11, 2021-05, 2023-09 ve 2025-10 aylarıyla geliştirildi, yeni denetim aylarına
+# (2020-06, 2022-03, 2024-08) bakılmadan ÖNCE yazıldı (plan §16.12). Değişiklik yeni sürüm gerektirir.
+# Kural ve söz dizimi yabanci_v1 ile aynıdır: yabanci bölümünden bir terim geçen ve turkiye bölümünden terim geçmeyen başlık dışlanır.
+# Eşleşme sözcük BAŞIDIR; sonu `$` olan terim yalnız tam sözcük ya da kesme işaretli ekle eşleşir ("roma$": "roma'da" evet, "roman" hayır).
+# Sonu `'` olan terim yalnız kesmeli ekle eşleşir ("van'": "van'da" evet, "van gogh" hayır). `-` satırı önceki terimin istisnasıdır.
+# Büyük I, ı'ya çevrilir: "Irak" -> "ırak".
+
+[yabanci]
+abd$
+amerika
+almanya
+alman$
+fransa
+fransız
+ingiltere
+birleşik krallık
+japonya
+çin$
+çin'
+çinli
+rusya
+rus$
+ispanya
+italya
+yunanistan
+hollanda
+belçika
+isviçre
+avusturya
+polonya
+macaristan
+portekiz
+irlanda
+norveç
+isveç
+danimarka
+finlandiya
+ukrayna
+avro bölgesi
+euro bölgesi
+avrupa birliği
+hindistan
+brezilya
+arjantin
+meksika
+kanada
+avustralya
+güney kore
+kuzey kore
+endonezya
+pakistan
+venezuela
+lübnan
+iran$
+iran'
+suriye
+israil
+mısır$
+mısır'
+suudi arabistan
+katar
+birleşik arap emirlikleri
+bae$
+kuveyt
+azerbaycan
+kazakistan
+özbekistan
+gürcistan
+nijerya
+güney afrika
+fed$
+fed'
+avrupa merkez bankası
+amb$
+ecb$
+boj$
+wall street
+nasdaq
+dow jones
+s&p
+nikkei
+dax$
+ftse
+avrupa borsaları
+asya borsaları
+şanghay
+hong kong
+londra
+frankfurt
+tokyo
+pekin
+moskova
+washington
+beyaz saray
+biden
+trump
+putin
+lagarde
+powell
+ırak
+new york
+japon$
+yunan$
+ispanyol
+romanya
+bulgaristan
+sırbistan
+hırvatistan
+slovenya
+slovakya
+çekya
+çek cumhuriyeti
+litvanya
+letonya
+estonya
+ermenistan
+arnavutluk
+kosova
+karadağ$
+moldova
+belarus
+lüksemburg
+izlanda
+malta$
+bosna hersek
+kuzey makedonya
+iskoçya
+afganistan
+bangladeş
+sri lanka
+vietnam
+tayland
+malezya
+filipinler
+tayvan
+singapur
+yeni zelanda
+kırgızistan
+türkmenistan
+tacikistan
+moğolistan
+nepal$
+myanmar
+kamboçya
+kolombiya
+şili$
+peru$
+ekvador
+bolivya
+küba$
+paraguay
+uruguay
+panama$
+yemen$
+umman$
+bahreyn
+ürdün
+filistin
+gazze$
+etiyopya
+kenya
+gana$
+senegal
+sudan'
+sudan maliye
+sudan hükümeti
+güney sudan
+somali
+libya
+tunus$
+cezayir
+fas$
+çad$
+zambiya
+zimbabve
+uganda
+tanzanya
+angola
+roma$
+milano$
+napoli$
+venedik$
+lizbon
+madrid$
+barselona
+paris$
+marsilya
+brüksel
+amsterdam
+rotterdam
+lahey
+berlin$
+münih
+hamburg$
+zürih
+cenevre
+viyana$
+prag$
+varşova
+budapeşte
+bükreş
+sofya$
+belgrad$
+-belgrad ormanı
+zagreb
+üsküp$
+priştine
+saraybosna
+tiran$
+atina$
+selanik$
+kiev$
+minsk
+kopenhag
+stockholm
+oslo$
+helsinki
+dublin
+manchester
+bakü$
+tiflis$
+batum$
+erivan
+astana$
+almatı$
+taşkent
+bişkek
+tahran
+bağdat$
+-bağdat caddesi
+erbil$
+şam$
+beyrut
+tel aviv
+kudüs
+kahire$
+riyad$
+doha$
+dubai
+abu dabi
+islamabad
+karaçi
+yeni delhi
+mumbai
+seul$
+jakarta
+hanoi
+sidney$
+melbourne
+toronto$
+ottawa
+los angeles
+san francisco
+chicago
+teksas
+kaliforniya
+florida
+silikon vadisi
+las vegas
+miami$
+buenos aires
+sao paulo
+caracas
+nairobi
+johannesburg
+trablus$
+evergrande
+latin amerika
+
+[turkiye]
+türkiye
+türk
+-türkmen
+tl$
+tl'
+türk lirası
+lira
+borsa istanbul
+bist
+tcmb
+türkiye cumhuriyet merkez bankası
+hazine
+istanbul
+ankara
+izmir
+anadolu
+adana$
+adıyaman$
+afyon$
+afyonkarahisar$
+aksaray$
+amasya$
+antalya$
+ardahan$
+artvin$
+aydın$
+balıkesir$
+bartın$
+bayburt$
+bilecik$
+bingöl$
+bitlis$
+bolu$
+burdur$
+bursa$
+çanakkale$
+çankırı$
+çorum$
+denizli$
+diyarbakır$
+düzce$
+edirne$
+elazığ$
+erzincan$
+erzurum$
+eskişehir$
+gaziantep$
+giresun$
+gümüşhane$
+hakkari$
+hatay$
+ığdır$
+ısparta$
+kahramanmaraş$
+karabük$
+karaman$
+kars$
+kastamonu$
+kayseri$
+kırıkkale$
+kırklareli$
+kırşehir$
+kilis$
+kocaeli$
+konya$
+kütahya$
+malatya$
+manisa$
+mardin$
+mersin$
+muğla$
+nevşehir$
+niğde$
+osmaniye$
+rize$
+sakarya$
+samsun$
+siirt$
+sinop$
+sivas$
+şanlıurfa$
+şırnak$
+tekirdağ$
+tokat$
+trabzon$
+tunceli$
+uşak$
+yalova$
+yozgat$
+zonguldak$
+bodrum$
+marmaris$
+alanya$
+ege$
+marmara$
+trakya$
+çukurova$
+ağrı'
+batman'
+muş'
+ordu'
+van'
+thy$
+pegasus$
+turkcell
+turkish airlines
+aselsan
+tusaş
+baykar$
+togg
+roketsan
+havelsan
+tüpraş
+botaş
+tpao$
+koç holding
+sabancı
+arçelik
+vestel$
+beko$
+erdemir
+şişecam
+ford otosan
+tofaş
+garanti bbva
+akbank
+yapı kredi
+ziraat
+vakıfbank
+halkbank
+iş bankası
+ülker$
+eczacıbaşı
+zorlu$
+limak
+kalyon$
+enka$
+trendyol
+hepsiburada
+lc waikiki
+anadolu efes
+tüik
+bddk
+spk$
+tmsf
+tobb$
+tüsiad
+müsiad
+deik$
+btso
+ito$
+aso$
+egiad
+kosgeb
+eximbank
+kktc
+erdoğan
+cevdet yılmaz
+fuat oktay
+mehmet şimşek
+bakan şimşek
+berat albayrak
+lütfi elvan
+nebati$
+ömer bolat
+bakan bolat
+bolat$
+mehmet muş
+ruhsar pekcan
+bayraktar$
+fatih dönmez
+fatih karahan
+karahan$
+hafize gaye erkan
+kavcıoğlu
+naci ağbal
+murat uysal
+hakan fidan
+özgür özel
+kılıçdaroğlu
+imamoğlu
+adanalı
+adıyamanlı
+afyonlu
+aksaraylı
+amasyalı
+antalyalı
+ardahanlı
+artvinli
+aydınlı
+balıkesirli
+bartınlı
+bayburtlu
+bilecikli
+bingöllü
+bitlisli
+bolulu
+burdurlu
+bursalı
+çanakkaleli
+çankırılı
+çorumlu
+denizlili
+diyarbakırlı
+düzceli
+edirneli
+elazığlı
+erzincanlı
+erzurumlu
+eskişehirli
+gaziantepli
+giresunlu
+gümüşhaneli
+hakkarili
+hataylı
+ığdırlı
+ıspartalı
+kahramanmaraşlı
+karabüklü
+karamanlı
+karslı
+kastamonulu
+kayserili
+kırıkkaleli
+kırklarelili
+kırşehirli
+kilisli
+kocaelili
+konyalı
+kütahyalı
+malatyalı
+manisalı
+mardinli
+mersinli
+muğlalı
+nevşehirli
+niğdeli
+osmaniyeli
+rizeli
+sakaryalı
+samsunlu
+siirtli
+sinoplu
+sivaslı
+şanlıurfalı
+şırnaklı
+tekirdağlı
+tokatlı
+trabzonlu
+tuncelili
+uşaklı
+yalovalı
+yozgatlı
+zonguldaklı
+bodrumlu
+marmarisli
+alanyalı
+egeli
+trakyalı
+urfalı
+maraşlı
+antepli
+batı akdeniz
+doğu karadeniz
+güneydoğu
+ceyhan$
+seydişehir
+gebze
+tarsus
+iskenderun
+fethiye$
+kuşadası
+bandırma$
+inegöl
+çorlu
+kapıkule
+habur$
+sarp sınır
+bim$
+kardemir
+ajet$
+oyak$
+otokar
+tav$
+tom şirketler
+doğan trend
+doğan holding
+thodex
+yıldız holding
+kibar holding
+migros$
+a101
+karsan$
+bmc$
+temsa
+petkim
+borusan
+alarko
+tekfen
+rönesans holding
+çalık holding
+cengiz holding
+kolin$
+emlak konut
+denizbank
+qnb
+teb$
+albaraka
+vakıf katılım
+ptt$
+tcdd
+tika$
+afad$
+ihh$
+getir$
+papara
+koton$
+simit sarayı
+kordsa
+hektaş
+gübretaş
+yapı merkezi
+tümosan
+fnss
+katmerciler
+stm$
+karpowership
+karadeniz holding
+sanayi odası
+ticaret borsası
+ihracatçılar birliği
+ihracatçıları birliği
+ihracatçılarımız
+tim başkanı
+ihracatımız
+ticaret hacmimiz
+ticaret hacmini büyüt
+ticaret hedefi
+gurbetçi
+komandolarımız
+su ürünleri
+kanatlı
+ihracat kısıtlamaları kaldırıldı
+ihracat engel
+kacır$
+uraloğlu
+ışıkhan
+yerlikaya
+memişoğlu
+yumaklı
+nuri ersoy
+murat kurum
+bakan kurum
+yusuf tekin
+göktaş
+fahrettin koca
+varank$
+karaismailoğlu
+pakdemirli
+kirişci
+vedat bilgin
+zümrüt selçuk
+süleyman soylu
+soylu$
+çavuşoğlu
+hulusi akar
+yaşar güler
+cumhurbaşkanı yardımcısı yılmaz
+devlet bahçeli
+babacan$
+davutoğlu
+akşener
+sedat peker
+hisarcıklıoğlu
+chp$
+akp$
+ak parti
+mhp$
+iyi parti
+hdp$
+dem parti
+saadet partisi
+yeniden refah
+galatasaray
+fenerbahçe
+fener$
+beşiktaş
+trabzonspor
+konyaspor
+sivasspor
+süper lig
+milliler$
+bizim çocuklar
+milli takım
+milli tekvandocu
+milli sporcu
+asgari ücretliye
+sunexpress
+corendon
+müteahhit
+maçı

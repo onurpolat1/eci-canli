@@ -1,6 +1,6 @@
-# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
 # Kaynak: sentiment-eci src/eci/adapters/evds.py @ 1eafb83; uç nokta ve başlık biçimi oradan alındı
-"""Üç resmi güven endeksinin son aylarını TCMB EVDS'ten çeker (``resmi.json``). İlki TÜİK Ekonomik Güven'dir.
+"""İki resmi güven endeksinin son aylarını TCMB EVDS'ten çeker (``resmi.json``). İlki TÜİK Ekonomik Güven'dir.
 
 Anahtar yalnız ortam değişkeninden okunur ve yalnız ``key`` istek başlığında gönderilir. Hata mesajları URL,
 başlık, yanıt gövdesi ya da alttaki istisnanın metnini içermez.
@@ -21,8 +21,7 @@ BASE_URL = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
 SERI = "TP.EKONGUV.EKGE"  # mevsimsellikten arındırılmamış
 KAYNAK = "TCMB EVDS, TÜİK"
 # (ad, kurum, EVDS kodu); ilki ana seridir ve zorunludur. Kodlar config/evds.yaml'dan.
-ENDEKSLER = (("Ekonomik güven", "TÜİK", SERI), ("Tüketici güveni", "TÜİK", "TP.TG2.Y01"),
-             ("Reel kesim güveni", "TCMB", "TP.GY1.N2"))
+ENDEKSLER = (("Ekonomik Güven Endeksi", "TÜİK", SERI), ("Reel Kesim Güven Endeksi", "TCMB", "TP.GY1.N2"))
 AY_SAYISI = 4  # `degerler` (eski alan)
 ENDEKS_AY = 13
 GERI = timedelta(days=460)  # yayım gecikmesi ve eksik aylar için pay

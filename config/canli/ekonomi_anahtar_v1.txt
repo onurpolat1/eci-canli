@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
 # v1 — dondu (2026-12-09); 2026-12-02 dosyalarında elle sayıma göre tahmini kesinlik %80–90; değişiklik yeni sürüm (v2) gerektirir
 # Eşleşme normalise sonrası altdizgedir (sözcük sınırı yok); bu yüzden tek sözcükler yerine ekonomiye özgü ifadeler seçildi.
 # Başka sözcüklerin içinde geçen ya da gündelik dilde ekonomi dışı kullanılan sözcükler (kur, zam, altın, hisse, rezerv,

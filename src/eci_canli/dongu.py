@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
 # Kaynak: sentiment-eci (yeni; araştırma karşılığı yok) @ 1eafb83
 """Güncelleme turu: çekim -> gün kapatma -> süzgeçler -> skor -> endeks -> durum ve canli.json.
 
@@ -21,12 +21,13 @@ from eci_canli.akis import SECIM_DISI, TEKRAR, Suzgec
 from eci_canli.durum import BIR_GUN, Durum, DurumHatasi
 from eci_canli.endeks import _hafta_sonu, _pazartesi, bicim
 from eci_canli.etiket import etiket
-from eci_canli.filtre import EkSuzgec, sablon_yukle, yabanci_yukle
+from eci_canli.filtre import EkSuzgec, konu_yukle, sablon_yukle, yabanci_yukle
 from eci_canli.gkg import damga_zaman
 from eci_canli.kimlik import url_kimlik
 from eci_canli.konu import dosya_sha256, liste_yukle
 from eci_canli.metin import ekonomi_mi, secim_yukle
 from eci_canli.skor import SkorHatasi
+from eci_canli.parametre import LISTE_FILTRELERI
 from eci_canli.zaman import TZ, gec_mi, gun
 
 KOK = Path(__file__).resolve().parents[2]
@@ -45,15 +46,20 @@ class Listeler:
     terimler: list[str]
     dislama: dict[str, list[str]]
     konular: dict[str, list[str]]
-    ek: EkSuzgec | None  # v2 süzgeçleri; ikisi de kapalıysa None
+    ek: EkSuzgec | None  # ek süzgeçler; hepsi kapalıysa None
+
+
+def filtre_listesi(canli: Path, ad: str, sha: str) -> Path:
+    """``{ad}_v*.txt`` içinde sha256'sı verilen dosya; yoksa v1 (sha denetimi sonra hata verir)."""
+    return next((p for p in sorted(canli.glob(f"{ad}_v*.txt")) if dosya_sha256(p) == sha), canli / f"{ad}_v1.txt")
 
 
 def listeler_yukle(kok: Path, parametre: dict) -> Listeler:
     """``kok/config`` altındaki listeler; sha256'lar parametre dosyasıyla birebir aynı olmalı."""
     canli, topics = Path(kok) / "config" / "canli", Path(kok) / "config" / "topics"
     f = parametre["filtreler"]
-    ek_yol = {k: canli / f"{k}_v1.txt" for k in ("sablon", "yabanci") if f[k] is not None}
     try:
+        ek_yol = {k: filtre_listesi(canli, k, f[k]) for k in LISTE_FILTRELERI if f.get(k) is not None}
         terimler, dislama, sha = secim_yukle(canli)
         konular, konu_sha = liste_yukle(topics)
         sha = {**sha, **konu_sha, **{k: dosya_sha256(y) for k, y in ek_yol.items()}}
@@ -67,7 +73,8 @@ def listeler_yukle(kok: Path, parametre: dict) -> Listeler:
         return Listeler(terimler, dislama, konular, None)
     sablonlar = sablon_yukle(ek_yol["sablon"]) if "sablon" in ek_yol else frozenset()
     yabanci, turkiye = yabanci_yukle(ek_yol["yabanci"]) if "yabanci" in ek_yol else (_HIC, _HIC)
-    return Listeler(terimler, dislama, konular, EkSuzgec(sablonlar, yabanci, turkiye))
+    konu = konu_yukle(ek_yol["konu_disi"], terimler, dislama) if "konu_disi" in ek_yol else None
+    return Listeler(terimler, dislama, konular, EkSuzgec(sablonlar, yabanci, turkiye, konu))
 
 
 def _ilk_an(d: Durum) -> datetime:

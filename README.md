@@ -1,8 +1,8 @@
 # Canlı başlık endeksi
 
-**Doğrulanmamış taslak — deneysel.** Türkçe ekonomi haber başlıklarının tonundan hesaplanan günlük endeks. Yöntem ve bilinen sınırlamalar: [`site/yontem.html`](site/yontem.html).
+Türkçe ekonomi haber başlıklarının tonundan hesaplanan günlük endeks. Yöntem ve bilinen sınırlamalar: [`site/yontem.html`](site/yontem.html). Endeks, elle etiketlenmiş başlıklarla henüz doğrulanmadı.
 
-Haber kaynağı: [The GDELT Project](https://www.gdeltproject.org/) (GKG 2.1 çeviri dosyaları). Resmi veri: TÜİK ekonomik güven endeksi, TCMB EVDS aracılığıyla. Haber başlıkları ve metinleri bu repoda ve sayfada yer almaz; yalnızca yayıncı adı ve habere bağlantı bulunur.
+Haber kaynağı: [The GDELT Project](https://www.gdeltproject.org/) (GKG 2.1 çeviri dosyaları). Resmi veri: TÜİK Ekonomik Güven Endeksi ve TCMB Reel Kesim Güven Endeksi, TCMB EVDS aracılığıyla. Haber başlıkları ve metinleri bu repoda ve sayfada yer almaz; yalnızca yayıncı adı ve habere bağlantı bulunur.
 
 ## Repo düzeni
 
@@ -23,7 +23,7 @@ Bu repodaki kod bir araştırma reposundan eşitleme betiğiyle kopyalanır; de�
 | `guncelle.yml` | 10 dakikada bir | yeni haberleri işler, `veri` dalına yazar, sayfayı yayımlar |
 | `yayinla.yml` | `guncelle` çağırır; elle de çalışır | sayfayı GitHub Pages'e gönderir |
 | `gunluk.yml` | her gün 06:20 TSİ | kesinleşen günü `gunluk.csv`'ye ekler |
-| `resmi.yml` | ayın 5'i ve 20'si | TÜİK değerini EVDS'ten çeker |
+| `resmi.yml` | ayın 5'i ve 20'si | resmi endeksleri EVDS'ten çeker |
 | `nabiz.yml` | pazartesi | veri 2 saatten eskiyse issue açar |
 
 GitHub zamanlanmış işleri geciktirebilir ya da atlayabilir. `guncelle` ve `resmi` aynı sırayı kullanır; sırada bekleyen `resmi` işi yeni bir `guncelle` gelince iptal edilebilir. Bu durumda `resmi` elle yeniden çalıştırılır ya da sonraki zamanı beklenir. GDELT'e erişilemezse `guncelle` uyarı yazar ve sonraki tur kaldığı yerden sürer.

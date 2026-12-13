@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
 # Kaynak: sentiment-eci (yeni; araştırma karşılığı yok) @ 1eafb83
 """``canli.json``: durumdan üretim ve sözleşme denetimi (tasarım notu §6)."""
 from __future__ import annotations
@@ -19,7 +19,7 @@ SERI_GUN = 90
 HABER_SAAT = 48
 GEC = "geç geldi"
 PAZARTESI = "pazartesi sayılacak"
-NEDENLER = ("konu dışı", "güven/anket", KOPYA, GEC, PAZARTESI, "şablon", "yabancı ekonomi")
+NEDENLER = ("konu dışı", "güven/anket", KOPYA, GEC, PAZARTESI, "şablon", "yabancı ekonomi", "ekonomi dışı")
 BEKLEME = "06:00'da katılacak"  # günü henüz açılamayan haber (önceki gün 06:00'da kapanır)
 
 # Sözleşme: nesne -> alan adları (tam küme)

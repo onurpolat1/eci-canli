@@ -1,15 +1,15 @@
 /* --cizgi tek vurgu rengidir; --arti ve --eksi yalnız ton içindir ve hep işaret ya da sözcükle birlikte kullanılır. */
 :root {
   --zemin: #f4f7f9; --kart: #ffffff; --yazi: #10243a; --ikincil: #52647a; --izgara: #dde5ec;
-  --cizgi: #0085a1; --resmi: #52647a; --vurgu: #0b6c86; --uyari: #a33c00; --filigran: rgba(16, 36, 58, .12);
-  --arti: #2a78d6; --eksi: #d9622b; --notr: #b4c0cb; --bant: #10243a; --bant-yazi: #ffffff;
+  --cizgi: #0085a1; --resmi: #52647a; --vurgu: #0b6c86; --uyari: #a33c00;
+  --arti: #2a78d6; --eksi: #d9622b; --notr: #b4c0cb;
   --golge: 0 1px 2px rgba(16, 36, 58, .05), 0 8px 24px rgba(16, 36, 58, .06);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --zemin: #0b1623; --kart: #132233; --yazi: #eaf1f7; --ikincil: #a3b4c5; --izgara: #26394d;
-    --cizgi: #2fa9b3; --resmi: #a3b4c5; --vurgu: #6cc7d6; --uyari: #ffab70; --filigran: rgba(234, 241, 247, .13);
-    --arti: #4a90e2; --eksi: #dd6b35; --notr: #56697c; --bant: #1d3147; --bant-yazi: #eaf1f7;
+    --cizgi: #2fa9b3; --resmi: #a3b4c5; --vurgu: #6cc7d6; --uyari: #ffab70;
+    --arti: #4a90e2; --eksi: #dd6b35; --notr: #56697c;
     --golge: none;
   }
 }
@@ -26,7 +26,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .gizli-baslik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 .ikincil { color: var(--ikincil); font-size: 14px; }
 .uyari { color: var(--uyari); font-weight: 600; }
-.bant { position: sticky; top: 0; z-index: 3; margin: 0; padding: 6px 16px; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .02em; background: var(--bant); color: var(--bant-yazi); }
 
 .tepe { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; }
 .alt-baslik { margin: 4px 0 0; color: var(--ikincil); }
@@ -80,7 +79,6 @@ input[type="checkbox"] { accent-color: var(--vurgu); width: 16px; height: 16px; 
 .g-son { fill: var(--cizgi); stroke: var(--kart); stroke-width: 2; }
 .g-sinir { stroke: var(--ikincil); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
 .g-imlec { stroke: var(--ikincil); stroke-width: 1; }
-.filigran-grafik { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(18px, 5vw, 32px); font-weight: 700; color: var(--filigran); transform: rotate(-10deg); pointer-events: none; z-index: 1; }
 .ipucu { position: absolute; top: 0; z-index: 2; padding: 8px 12px; border-radius: 10px; background: var(--kart); border: 1px solid var(--izgara); box-shadow: var(--golge); font-size: 13px; line-height: 1.45; pointer-events: none; white-space: nowrap; }
 .ipucu div { color: var(--ikincil); }
 .ipucu strong { font-size: 15px; color: var(--yazi); }
@@ -90,12 +88,13 @@ input[type="checkbox"] { accent-color: var(--vurgu); width: 16px; height: 16px; 
 .cizgi.kesikli { border-top: 2px dashed var(--resmi); }
 .bos-nokta { width: 10px; height: 10px; border: 2px solid var(--cizgi); border-radius: 50%; }
 
-.resmi-kartlar { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; }
-.resmi-kartlar .kart { padding: 16px 18px 12px; min-width: 0; }
-.resmi-kartlar p { margin: 0; }
+.resmi-kartlar { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0; padding: 0; }
+.resmi-kartlar .kart { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 16px 18px; min-width: 0; }
+.resmi-kartlar p { grid-column: 1; margin: 0; }
+.resmi-kartlar .ad { grid-column: 1 / -1; }
 .resmi-kartlar .ad { font-size: 15px; font-weight: 600; }
 .resmi-kartlar .orta { font-size: 30px; line-height: 1.3; font-weight: 700; letter-spacing: -.02em; }
-.resmi-kartlar svg { display: block; width: 100%; height: 56px; margin-top: 8px; touch-action: pan-y; }
+.resmi-kartlar svg { display: block; width: 100%; height: 56px; grid-column: 2; grid-row: 2 / 4; align-self: center; touch-action: pan-y; }
 
 .not { margin-top: 32px; padding: 4px 0 4px 18px; border-left: 3px solid var(--cizgi); }
 .not h2 { margin: 0 0 4px; font-size: 17px; }
@@ -134,7 +133,4 @@ footer { margin-top: 48px; border-top: 1px solid var(--izgara); padding-top: 12p
   .haberler li { grid-template-columns: 1fr auto auto; }
   .haberler .saat { grid-column: 1 / -1; }
   .resmi-kartlar { gap: 10px; }
-  .resmi-kartlar .kart { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; padding: 14px 16px; }
-  .resmi-kartlar p { grid-column: 1; }
-  .resmi-kartlar svg { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
 }

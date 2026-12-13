@@ -10,21 +10,21 @@
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<p class="bant">Doğrulanmamış taslak — deneysel</p>
 <main>
   <p><a href="index.html">← Canlı başlık endeksi</a></p>
   <h1>Yöntem notu</h1>
-  <p class="ikincil">Bu not canli-baslik-v2 sürümünü anlatır. Endeks deneyseldir; elle etiketlenmiş başlıklarla henüz doğrulanmamıştır.</p>
+  <p class="ikincil">Bu not canli-baslik-v4 sürümünü anlatır. Endeks, elle etiketlenmiş başlıklarla henüz doğrulanmadı.</p>
 
   <h2>Kaynak ve seçim</h2>
   <p>Haberler, GDELT’in 15 dakikada bir yayımladığı GKG 2.1 çeviri dosyalarından alınır; yalnızca Türkçe kaynaklar kullanılır. Bu dosyalara erişilemezse GDELT DOC 2.0 yedek olarak denenir. Haberin günü, GDELT’in haberi işlediği ana göre belirlenir; bu an yayın saati değildir.</p>
-  <p>Ekonomi haberleri, başlıktaki anahtar sözcüklerle seçilir. Küçük bir örneğin elle sayımına göre listenin tahmini kesinliği %80–90’dır: seçilen haberlerin yaklaşık %10–20’si ekonomi dışı olabilir. Sayfada haber başlıkları gösterilmez.</p>
+  <p>Ekonomi haberleri, başlıktaki anahtar sözcüklerle seçilir. Sitenin başlığa eklediği bölüm adı (ör. “Ekonomi Haberleri”) ve “ekonomist” unvanı tek başına yeterli sayılmaz. Sayfada haber başlıkları gösterilmez.</p>
   <p>Şu haberler endekse girmez; haber listesinde “Yalnız endekse girenler” kapatılınca soluk görünür:</p>
   <ul>
     <li><strong>konu dışı, güven/anket:</strong> ekonomi dışı konular ve güven endekslerinin kendisi hakkındaki haberler.</li>
     <li><strong>kopya:</strong> başlığı, son 48 saatte görülmüş bir başlıkla neredeyse aynı olan haber (üç sözcüklük parçalarda Jaccard benzerliği yaklaşık 0,9 ve üstü). İlk görülen haber sayılır. Aynı olayı farklı başlıkla veren haberler birleştirilmez.</li>
     <li><strong>şablon:</strong> sayı ve tarihler silindiğinde referans döneminde en az 30 ayrı günde geçen başlıklar (ör. günlük fiyat bültenleri).</li>
-    <li><strong>yabancı ekonomi:</strong> yabancı bir ülke ya da kurumu anan, Türkiye’yi anmayan başlıklar.</li>
+    <li><strong>yabancı ekonomi:</strong> yabancı bir ülkeyi, büyük şehri ya da kurumu anan; Türkiye’yi ya da listedeki bir Türk ilini, şirketini, kurumunu veya yöneticisini anmayan başlıklar.</li>
+    <li><strong>ekonomi dışı:</strong> ekonomi sözcüğü yalnızca site adında ya da bir unvanda geçen veya para sözcüğünü adli olay, spor, magazin gibi bir bağlamda kullanan başlıklar.</li>
     <li><strong>geç geldi:</strong> günü kesinleştikten sonra gelen haber.</li>
   </ul>
 
@@ -54,17 +54,17 @@
   <p>Bu sürüm, sonuçlar görülmeden <strong>önceden yazılmış ölçütü sağlamadı</strong>. Ölçüt iki koşulun birlikte sağlanmasını istiyordu:</p>
   <ul>
     <li><strong>Olay testi: sağlanmadı.</strong> Dört olaydan (Covid 2020, kur krizi 2021, deprem 2023, politika dönüşü 2023) en az üçünde belirgin düşüş bekleniyordu; yalnızca Covid’de görüldü.</li>
-    <li><strong>Aylık değişim: sağlandı.</strong> Endeksin aylık değişimi ile TÜİK ekonomik güven endeksinin bir sonraki aydaki değişimi arasındaki korelasyon 0,41’dir (Ekim 2019 – Kasım 2026); önceki sürümde 0,40’tı. Aradaki fark küçüktür.</li>
+    <li><strong>Aylık değişim: sağlandı.</strong> Endeksin aylık değişimi ile TÜİK ekonomik güven endeksinin bir sonraki aydaki değişimi arasındaki korelasyon 0,41’dir (Ekim 2019 – Kasım 2026).</li>
   </ul>
-  <p>İki serinin düzeyleri arasında ilişki bulunmadı (korelasyon −0,02). Endeks, TÜİK endeksinin tahmini ya da yerine geçen bir ölçü olarak kullanılmamalıdır.</p>
+  <p>İki serinin düzeyleri arasında ilişki bulunmadı (korelasyon 0,01). Endeks, TÜİK endeksinin tahmini ya da yerine geçen bir ölçü olarak kullanılmamalıdır.</p>
 
   <section id="sinirlamalar" aria-labelledby="sinirlama-baslik">
   <h2 id="sinirlama-baslik">Bilinen sınırlamalar</h2>
   <ul>
     <li><strong>Model alan uyumsuzluğu.</strong> Duygu modeli ekonomi haberiyle eğitilmedi; başlığın tonu ekonomik anlamıyla örtüşmeyebilir.</li>
-    <li><strong>Şablon ve yabancı haber.</strong> Fiyat bülteni gibi şablon başlıklar ve yabancı ülke haberleri kural tabanlı süzgeçle azaltılır, tamamen giderilmez. Türkiye’yi adıyla anmayan bazı yerli haberler de yanlışlıkla dışarıda kalabilir.</li>
+    <li><strong>Şablon ve yabancı haber.</strong> Fiyat bülteni gibi şablon başlıklar ve yabancı ülke haberleri kural tabanlı süzgeçle azaltılır, tamamen giderilmez. Yabancı haber listesi, önceden yazılmış ölçütü az farkla sağlamadı: yeni dışlanan başlıklardan 60’lık rastgele örnekte %82’si gerçekten yabancıydı, eşik %85’ti. Kalanı, listede adı olmayan Türk kişi ve şirketlerinin haberleriydi. Öbür iki koşul sağlandı. Etiketlemeyi listeyi hazırlayan yaptı.</li>
     <li><strong>Veri boşlukları.</strong> GDELT bazı dönemlerde eksiktir (ör. Haziran 2025). Yayımlanmayan bir dosya 24 saat boyunca yeniden denenir; gelmezse o haberler endekse girmez.</li>
-    <li><strong>Seçim kesinliği yaklaşık %80–90.</strong> Seçilen haberlerin yaklaşık %10–20’si ekonomi dışı olabilir.</li>
+    <li><strong>Ekonomi dışı haberler tamamen giderilmez.</strong> Listenin hazırlanmasında kullanılmayan üç aydan seçilen 100 başlığın 5’i ekonomi dışıydı; bu, önceden yazılmış ölçütün (en çok %5) sınırıdır. Birkaç başlığın sınıfı tartışmalıdır. Süzgeç, ekonomi haberlerinin de yaklaşık %2’sini dışarıda bırakır. Etiketlemeyi listeyi hazırlayan yaptı.</li>
     <li><strong>TÜİK ile ilişki zayıf.</strong> Düzeyler arasında ilişki yoktur (korelasyon yaklaşık 0). Aylık değişimlerde endeks TÜİK’ten yaklaşık bir ay önce hareket eder (korelasyon yaklaşık 0,4). Dört büyük olaydan yalnızca Covid’de belirgin düştü.</li>
   </ul>
   </section>

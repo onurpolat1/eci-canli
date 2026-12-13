@@ -1,6 +1,6 @@
 {
   "alpha": 0.06451612903225806,
-  "arastirma_commit": "91291fffdc8891443838a5bbbdd6bda21856f46c",
+  "arastirma_commit": "c1fd911ba5aa15064ba612ed90c9a34186e9a402",
   "az_haber": "yok",
   "basliklar_acik": false,
   "dogrulama": {
@@ -10,15 +10,16 @@
     "text_field": "title"
   },
   "ewa_baslangic": {
-    "E": 0.06500812996192307,
+    "E": 0.05300077929502943,
     "M": null,
     "S": null,
     "tarih": "2026-11-30"
   },
   "filtreler": {
+    "konu_disi": "1250e76139493ab8636899f05141036c9a4b85b9496246f29f9dade9f9bed8f4",
     "notr_yarim": 0.2,
     "sablon": "9e65fa7f141e8b6d5fb19b28c34335774bee7fa3a48a8df918c12e9dba734215",
-    "yabanci": "f40b5732c273e4c8a8be9e30c92af4f9466c8ad3d897786e0b61adc4289ca958"
+    "yabanci": "4576950e6e10efc2a544d1eaf6bc576a7e0b994175271b93a7c7e54c64ab55d0"
   },
   "konu_listeleri": {
     "ekonomi_disi": "cd5a5625c3c1ba4f3c3336d1997dbf9eb8f5a10176368b36c12301ca99c998a9",
@@ -28,7 +29,7 @@
   },
   "model": "savasy/bert-base-turkish-sentiment-cased",
   "model_revizyon": "f6070864c69990a669bf9b8c659a0093062d73e8",
-  "mu_ref": 0.09646540410202234,
+  "mu_ref": 0.07968056908076074,
   "referans": {
     "baslangic": "2019-10-01",
     "bitis": "2024-09-30",
@@ -38,7 +39,7 @@
     "ekonomi_anahtar": "659e1b8bb8876b51b653455bbd1f08f5de93a78d79b934977df5d542ecc908e9",
     "ekonomi_dislama": "79aede732284700467ab347d2e0ef81a8e69cd021e008f26f49b275ce79c188d"
   },
-  "sigma_ref": 0.06130826498005258,
+  "sigma_ref": 0.060313241171069495,
   "skorlama": {
     "batch_size": 16,
     "max_len": 512,
@@ -46,5 +47,5 @@
     "torch_threads": 4
   },
   "surum_sema": 3,
-  "yontem_surum": "canli-baslik-v2"
+  "yontem_surum": "canli-baslik-v4"
 }

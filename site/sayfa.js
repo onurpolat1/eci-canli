@@ -1,4 +1,4 @@
-// Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
+// Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
 // Canlı başlık endeksi sayfası. Veri yalnız canli.json'dan gelir ve DOM'a metin olarak yazılır.
 // Adlandırma (testle denetlenir): d kök nesne, y yontem, h haber, g seri günü, t resmi ay, k kapsam, o resmi endeks.
 "use strict";
@@ -72,8 +72,6 @@
   function ustYaz(d) {
     const y = d.yontem;
     const k = d.kapsam;
-    const dogrulandi = d.dogrulama.dogrulandi === true;
-    for (const e of document.querySelectorAll("[data-filigran]")) e.hidden = dogrulandi;
     $("guncelleme-zaman").textContent = `${tarih(d.guncelleme)} ${d.guncelleme.slice(11, 16)} TSİ`;
     $("bekleyen").hidden = !(k.bekleyen_damga > 0);
     $("bekleyen").textContent = ` · ${k.bekleyen_damga} veri dosyası bekleniyor`;
@@ -111,7 +109,7 @@
     const yok = oge("option", "", "Yok");
     yok.value = "";
     secim.replaceChildren(yok, ...liste.map((o) => {
-      const s = oge("option", "", `${o.ad} (${o.kurum})`);
+      const s = oge("option", "", `${o.kurum} ${o.ad}`);
       s.value = o.seri;
       return s;
     }));
@@ -131,9 +129,7 @@
       alt.textContent = ayAdi(t.ay) + (i > 0 ? ` · ${degisim(t.deger - o.degerler[i - 1].deger)}` : "");
     };
     yaz(n - 1);
-    const ad = oge("p", "ad", o.ad);
-    ad.append(" ", oge("span", "ikincil", o.kurum));
-    li.append(ad, deger, alt);
+    li.append(oge("p", "ad", `${o.kurum} ${o.ad}`), deger, alt);
     if (n < 2) return li;
     const G = 240, Y = 56, pay = 6;
     const v = o.degerler.map((t) => t.deger);
@@ -141,7 +137,7 @@
     const X = (i) => pay + (i * (G - 2 * pay)) / (n - 1);
     const Yy = (x) => pay + ((enCok - x) * (Y - 2 * pay)) / (enCok - enAz || 1);
     const r = svg("svg", { viewBox: `0 0 ${G} ${Y}`, role: "img",
-      "aria-label": `${o.ad}, son ${n} ay: ${o.degerler.map((t) => `${ayAdi(t.ay)} ${sayi(t.deger)}`).join(", ")}` });
+      "aria-label": `${o.kurum} ${o.ad}, son ${n} ay: ${o.degerler.map((t) => `${ayAdi(t.ay)} ${sayi(t.deger)}`).join(", ")}` });
     const nokta = svg("circle", { class: "g-son", cx: X(n - 1), cy: Yy(v[n - 1]), r: 4.5 });
     r.append(svg("line", { class: "g-sinir", x1: 0, x2: G, y1: Yy(100), y2: Yy(100) }),
       svg("path", { class: "g-endeks", d: v.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Yy(x).toFixed(1)}`).join("") }), nokta);
@@ -180,7 +176,7 @@
     const aylik = new Map(o ? o.degerler.map((t) => [t.ay, t.deger]) : []);
     const resmi = seri.map((g) => aylik.get(g.tarih.slice(0, 7)));
     $("gosterge-resmi").hidden = $("olcu-notu").hidden = !o;
-    if (o) $("gosterge-resmi-ad").textContent = `${o.ad} (${o.kurum}, aylık)`;
+    if (o) $("gosterge-resmi-ad").textContent = `${o.kurum} ${o.ad} (aylık)`;
     const degerler = [...seri.map((g) => g.deger), ...resmi.filter((v) => v !== undefined)];
     let enAz = Math.min(...degerler), enCok = Math.max(...degerler);
     if (enCok - enAz < 1) { enAz -= 0.5; enCok += 0.5; }
@@ -243,7 +239,7 @@
       const satir = [oge("div", "", `${tarih(g.tarih)} ${g.tarih.slice(0, 4)} · ${g.n} haber`), deger];
       if (resmi[i] !== undefined) {
         const e = oge("div");
-        e.append(oge("strong", "", sayi(resmi[i])), ` ${o.ad} (ay)`);
+        e.append(oge("strong", "", sayi(resmi[i])), ` ${o.kurum} (ay)`);
         satir.push(e);
       }
       ipucu.replaceChildren(...satir);
@@ -263,7 +259,7 @@
     const o = karsilastirilan(d);
     const resmi = new Map(o ? o.degerler.map((t) => [t.ay, t.deger]) : []);
     $("tablo-resmi").hidden = !o;
-    $("tablo-resmi").textContent = o ? `${o.ad} (ay)` : "";
+    $("tablo-resmi").textContent = o ? `${o.kurum} ${o.ad} (ay)` : "";
     $("tablo").replaceChildren(...d.seri.map((g) => {
       const v = resmi.get(g.tarih.slice(0, 7));
       const tr = oge("tr");

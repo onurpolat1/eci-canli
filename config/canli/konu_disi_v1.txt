@@ -1,0 +1,27 @@
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
+# Konu süzgeci, sürüm 1 (plan §16.13). Seçimden SONRA uygulanır; ekonomi_dislama_v1.txt'ye eklenir.
+# Önce başlıktan site adı ve bölüm eki kırpılır ("- Son Dakika Ekonomi Haberleri"); kalan metinde dışlanmamış
+# en az bir ekonomi terimi yoksa haber "ekonomi dışı" sayılır.
+# Biçim ekonomi_dislama_v1.txt ile aynı: sözcük başı eşleşme; `$` tam sözcük; `!` koruyucu; `*` bütün terimler.
+# "ekonomist" bir unvandır; tek başına haberin konusunu göstermez. Başlıkta ekonominin kendisi de geçiyorsa sayılır.
+ekonomi | ekonomist, sosyoekonomi, sosyo-ekonomi, !ekonomi$, !ekonomisi, !ekonomide, !ekonomiy, !ekonomin, !ekonomik, !altın$, !altını, !gümüş, !kripto, !ovp, !maaş, !piyasa, !kriz, !konut
+# "akıllara durgunluk veren" deyimi
+durgunlu | akıllara, akla durgunluk, akılları
+# Para burada olayın nesnesi, konusu değil: bulunan ya da çalınan para, tazminat, sanat eseri, ödül
+dolar | çanta, cüzdan, heykel, tablosu, tablosuna, müzayede, açık artırma, kefalet, fidye, bahis, piyango, define, düğün
+döviz | çanta, cüzdan, fidye, düğün
+# Sporcu ve sanatçıların vergi haberleri
+vergi | futbolcu, futbol, teknik direktör, oyuncu, şarkıcı
+# Organ yetmezliği
+iflas | organ, böbrek, karaciğer, kalbi, kalp, bağışıklık
+# Meclis'te kavga ve söz düellosu
+bütçe görüşme | gergin, kavga, arbede, atışma, çatışma, tartışma çıktı, yumruk, sırtını
+# Protokol ziyaretleri ve etkinlikler
+borsa | hayırlı olsun, nezaket ziyareti, ziyaret etti, ziyaret$, 10 kasım mesaj, 10 kasım atatürk
+ticaret odası | hayırlı olsun, nezaket ziyareti, ziyaret etti, ziyaret$, 10 kasım mesaj, 10 kasım atatürk, yarışları, turnuva, kardeş oda
+sanayi odası | hayırlı olsun, nezaket ziyareti, ziyaret etti, ziyaret$, 10 kasım mesaj, 10 kasım atatürk, turnuva
+esnaf odası | hayırlı olsun, nezaket ziyareti, ziyaret etti, ziyaret$, 10 kasım mesaj, 10 kasım atatürk, turnuva
+bankalar | resmi tatil, kargolar, noterler
+kredi kartı | boyutunda, büyüklüğünde
+# Genel: adli olay, spor, yaşam öyküsü, vefat
+* | hırsız, soygun, gasp, gasbetti, dolandırıcı, uyuşturucu, cinsel, tecavüz, taciz, trafik kazası, kaza yaptı, kazada öl, hayatını kaybetti, vefat etti, cenaze, kaç yaşında, biyografi, şampiyonlar ligi, dünya kupası, milli takım, galatasaray, fenerbahçe, beşiktaş, trabzonspor, burç yorum, rüyada, dizisi, fragman, ekonomik şiddet, !fon$, !fonu, !fonlar, !borsa istanbul

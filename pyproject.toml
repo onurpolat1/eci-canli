@@ -1,7 +1,7 @@
 [project]
 name = "eci-canli"
 version = "1.0.0"
-description = "Canlı başlık endeksi (deneysel): Türkçe ekonomi haber başlıklarının günlük ton endeksi"
+description = "Canlı başlık endeksi: Türkçe ekonomi haber başlıklarının günlük ton endeksi"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 # Sürümler araştırma reposunun uv.lock dosyasıyla aynıdır; torch ve transformers sürümü skorları etkiler.

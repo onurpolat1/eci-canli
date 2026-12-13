@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
 # Kaynak: sentiment-eci (yeni; araştırma karşılığı yok) @ Görev 7
 """Sayfanın yerel önizlemesi: site dosyaları + uydurma (ya da verilen) ``canli.json``. Ağ kullanmaz."""
 from __future__ import annotations
@@ -18,7 +18,8 @@ from eci_canli.zaman import TZ, gun
 SITE_DOSYALARI = ("index.html", "stil.css", "sayfa.js", "yontem.html")
 ESKI = timedelta(minutes=45)
 HABER_ARALIGI = timedelta(minutes=20)
-_GIRMEYEN = {5: "konu dışı", 9: KOPYA, 13: "şablon", 17: "yabancı ekonomi", 21: "güven/anket", 25: ck.GEC}
+_GIRMEYEN = {5: "konu dışı", 9: KOPYA, 13: "şablon", 17: "yabancı ekonomi", 21: "güven/anket", 25: ck.GEC,
+             27: "ekonomi dışı"}
 
 
 def _haber(no: str, zaman: datetime, i: int, bekler: bool) -> dict:

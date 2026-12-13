@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
+# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
 # Kaynak: sentiment-eci (yeni; araştırma karşılığı yok) @ ea200e3; değiştirirken eşdeğerlik testini güncelle
 """Haber başına süzgeç: canlı akış ve referans yeniden oynatması aynı sınıfı kullanır (tasarım notu §3).
 
