@@ -1,0 +1,15 @@
+# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# v1 — pilot (Kasım 2026) başlık ve girişlerine bakılarak elle yazıldı; doğrulanmadı
+güven endeksi
+tüketici güveni
+reel kesim güveni
+sektörel güven
+güven ön endeksi
+tüketici güven
+reel kesim güven
+enflasyon beklenti
+beklenti anketi
+pmi
+imalat iklimi
+ihracat iklimi
+büyüme anketi

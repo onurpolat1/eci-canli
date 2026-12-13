@@ -1,0 +1,56 @@
+name: Güncelle
+on:
+  schedule:
+    - cron: "7,17,27,37,47,57 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guncelle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # veri dalı
+    concurrency:
+      group: veri-yaz
+      cancel-in-progress: false
+    outputs:
+      yayinla: ${{ steps.tur.outputs.yayinla }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: veri
+          path: veri
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen
+      - id: model
+        run: echo "revizyon=$(jq -er .model_revizyon canli-parametre.json)" >> "$GITHUB_OUTPUT"
+      - id: onbellek
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: model-${{ steps.model.outputs.revizyon }}
+      - id: tur
+        env:
+          HF_HUB_OFFLINE: ${{ steps.onbellek.outputs.cache-hit == 'true' && '1' || '0' }}
+        run: |
+          # 3: GDELT'e erişilemedi; 124: uzun ara süre sınırına takıldı. İkisinde de biten adımlar geçerlidir ve
+          # sonraki tur kaldığı yerden sürer; sayfa veri eskiyince "güncelleme gecikti" yazar.
+          kod=0
+          timeout --signal=INT --kill-after=30s 22m uv run --no-sync eci-canli guncelle \
+            --parametre canli-parametre.json --durum veri/durum --cikti veri/canli.json || kod=$?
+          case "$kod" in
+            0) echo "yayinla=true" >> "$GITHUB_OUTPUT" ;;
+            3|124) echo "::warning::güncelleme tamamlanamadı (çıkış $kod); sonraki turda sürecek" ;;
+            *) exit "$kod" ;;
+          esac
+      - run: bash .github/veri-yaz.sh
+  yayinla:
+    needs: guncelle
+    if: needs.guncelle.outputs.yayinla == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/yayinla.yml

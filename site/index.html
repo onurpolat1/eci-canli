@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:">
+<meta name="color-scheme" content="light dark">
+<title>Canlı başlık endeksi</title>
+<meta name="description" content="Türkçe ekonomi haber başlıklarının tonundan hesaplanan deneysel günlük endeks.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script src="sayfa.js" defer></script>
+</head>
+<body>
+<p class="bant" data-filigran>Doğrulanmamış taslak — deneysel</p>
+<main>
+  <header>
+    <h1>Canlı başlık endeksi</h1>
+    <p class="ikincil">Türkçe ekonomi haber başlıklarının tonundan hesaplanan günlük endeks. Referans dönemi (Ekim 2019 – Eylül 2024) ortalaması 100’dür.</p>
+    <p id="guncelleme" class="ikincil" role="status">Son güncelleme: <span id="guncelleme-zaman">bekleniyor</span><span id="gecikme" class="uyari" hidden> · ⚠ güncelleme gecikti</span></p>
+    <p id="bekleyen" class="ikincil" hidden></p>
+  </header>
+
+  <section aria-labelledby="endeks-baslik">
+    <h2 id="endeks-baslik" class="gizli-baslik">Endeks</h2>
+    <div class="kart">
+      <div class="rakamlar">
+        <div><span class="etiket">Bugün <span class="rozet">geçici</span></span><span id="bugun-deger" class="buyuk">–</span><span id="bugun-n" class="ikincil"></span></div>
+        <div><span class="etiket">Dün <span id="dun-gecici" class="rozet" hidden>geçici</span></span><span id="dun-deger" class="orta">–</span><span id="dun-n" class="ikincil"></span></div>
+      </div>
+      <div id="grafik" class="grafik">
+        <p class="filigran-grafik" data-filigran aria-hidden="true">Doğrulanmamış taslak — deneysel</p>
+        <div id="ipucu" class="ipucu" hidden></div>
+      </div>
+      <ul class="gosterge">
+        <li><span class="cizgi"></span>Canlı başlık endeksi (günlük)</li>
+        <li id="gosterge-tuik"><span class="cizgi kesikli"></span>TÜİK ekonomik güven (aylık)</li>
+        <li><span class="bos-nokta"></span>geçici değer</li>
+      </ul>
+    </div>
+    <p id="son-ay" class="son-ay"></p>
+    <p class="ikincil">İki çizgi aynı eksendedir ama ölçüleri farklıdır: endekste 100 kendi referans ortalaması, TÜİK’te iyimserlik–kötümserlik sınırıdır. Düzeyleri doğrudan karşılaştırılmamalıdır.</p>
+    <details>
+      <summary>Grafiğin verisi (tablo)</summary>
+      <div class="tablo-kap" tabindex="0" role="region" aria-label="Günlük endeks tablosu">
+        <table>
+          <thead><tr><th scope="col">Gün</th><th scope="col">Endeks</th><th scope="col">Haber</th><th scope="col">TÜİK (ay)</th></tr></thead>
+          <tbody id="tablo"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="sinirlamalar" aria-labelledby="sinirlama-baslik">
+    <h2 id="sinirlama-baslik">Yöntem ve bilinen sınırlamalar</h2>
+    <p>Başlıklar bir duygu modeliyle olumlu, olumsuz ya da nötr olarak etiketlenir; günlük ortalama ton üstel ağırlıklı ortalamayla yumuşatılır ve referans dönemine göre ölçeklenir. Bir gün, ertesi gün 06:00’da (TSİ) kesinleşir. Ayrıntılar: <a href="yontem.html">yöntem notu</a>.</p>
+    <ul>
+      <li><strong>Model alan uyumsuzluğu.</strong> Duygu modeli ekonomi haberiyle eğitilmedi; başlığın tonu ekonomik anlamıyla örtüşmeyebilir.</li>
+      <li><strong>Şablon ve yabancı haber.</strong> <span id="filtre-notu">Şablon başlıklar ve yabancı ülke haberleri gürültü yaratır.</span></li>
+      <li><strong>Veri boşlukları.</strong> GDELT bazı dönemlerde eksiktir (ör. Haziran 2025). Eksik dosyalar sonradan gelmezse o haberler endekse girmez.</li>
+      <li><strong>Seçim kesinliği yaklaşık %80–90.</strong> Listedeki haberlerin yaklaşık %10–20’si ekonomi dışı olabilir.</li>
+      <li><strong>TÜİK ile ilişki zayıf.</strong> Düzeyler arasında ilişki yoktur (korelasyon yaklaşık 0). Aylık değişimlerde endeks TÜİK’ten yaklaşık bir ay önce hareket eder (korelasyon yaklaşık 0,4). Geriye dönük denemede endeks, dört büyük olaydan (Covid, 2021 kur krizi, 2023 depremi, 2023 politika dönüşü) yalnızca Covid’de belirgin düştü.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="haber-baslik">
+    <h2 id="haber-baslik">Son 48 saatin haberleri</h2>
+    <p class="ikincil">Etki, haberin endekse puan olarak katkısıdır. Saat, haberin GDELT’te görüldüğü andır (TSİ). Soluk satırlar endekse girmez.</p>
+    <p class="denetim"><label><input type="checkbox" id="yalniz-giren"> Yalnız endekse girenler</label> <span id="haber-sayisi" class="ikincil"></span></p>
+    <ul id="haberler" class="haberler"></ul>
+    <p id="haber-yok" class="ikincil">Haber verisi bekleniyor.</p>
+    <button type="button" id="daha-fazla" hidden>Daha fazla göster</button>
+  </section>
+
+  <footer class="ikincil">
+    <p>Yöntem sürümü: <span id="surum">–</span> · <a href="yontem.html">Yöntem notu</a></p>
+    <p>Haber kaynağı: <a href="https://www.gdeltproject.org/" rel="noopener noreferrer" target="_blank">The GDELT Project</a>. Resmi veri: TÜİK, TCMB EVDS aracılığıyla.</p>
+  </footer>
+</main>
+</body>
+</html>

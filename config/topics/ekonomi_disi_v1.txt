@@ -1,0 +1,18 @@
+# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# v1 — pilot (Kasım 2026) başlık ve girişlerine bakılarak elle yazıldı; doğrulanmadı
+# 2026-12-09: başlıklardan birebir alınmış iki satır silindi (lisans); pilotta işaretlenen haber kümesi değişmedi
+taraflarına
+envantere girdi
+envantere girecek
+sürücü belgelerine
+gözaltına alındı
+yeniden gözaltında
+tutuklandı
+tutukluluk
+ev hapsi
+tahliye
+mahkemeye sevk
+tutuklama talebiyle
+devlet başkanı ile görüştü
+cumhurbaşkanı ile görüştü
+telefonda görüştü

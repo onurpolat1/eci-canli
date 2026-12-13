@@ -1,0 +1,32 @@
+[project]
+name = "eci-canli"
+version = "1.0.0"
+description = "Canlı başlık endeksi (deneysel): Türkçe ekonomi haber başlıklarının günlük ton endeksi"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+# Sürümler araştırma reposunun uv.lock dosyasıyla aynıdır; torch ve transformers sürümü skorları etkiler.
+dependencies = [
+    "datasketch==2.0.0",
+    "numpy==2.4.6",
+    "requests==2.34.2",
+    "torch==2.15.0",
+    "transformers==5.27.0",
+]
+
+[project.scripts]
+eci-canli = "eci_canli.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "eci_canli"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

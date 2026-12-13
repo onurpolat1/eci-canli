@@ -1,0 +1,119 @@
+# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# v1 — 2026-12-11; canli-baslik-v2 değerlendirmesinden ÖNCE yazıldı (plan §16.9). Değişiklik yeni sürüm (v2) gerektirir.
+# Kural: normalize başlıkta [yabanci] terimlerinden biri geçiyor VE [turkiye] terimlerinden hiçbiri geçmiyorsa başlık dışlanır.
+# Eşleşme: Türkçe küçük harfe çevrilmiş başlıkta sözcük BAŞI eşleşmesi ("almanya" -> "almanya'da" eşleşir).
+# Sonu `$` ile biten terim yalnızca tam sözcük olarak eşleşir ("fed$" -> "fed", "federasyon" değil).
+# Sonu `-` ile başlayan satır bir önceki terimin istisnasıdır: o sözcükle başlayan eşleşme sayılmaz ("türk" / "-türkmen").
+
+[yabanci]
+abd$
+amerika
+almanya
+alman$
+fransa
+fransız
+ingiltere
+birleşik krallık
+japonya
+çin$
+çin'
+çinli
+rusya
+rus$
+ispanya
+italya
+yunanistan
+hollanda
+belçika
+isviçre
+avusturya
+polonya
+macaristan
+portekiz
+irlanda
+norveç
+isveç
+danimarka
+finlandiya
+ukrayna
+avro bölgesi
+euro bölgesi
+avrupa birliği
+hindistan
+brezilya
+arjantin
+meksika
+kanada
+avustralya
+güney kore
+kuzey kore
+endonezya
+pakistan
+venezuela
+lübnan
+irak
+iran$
+iran'
+suriye
+israil
+mısır$
+mısır'
+suudi arabistan
+katar
+birleşik arap emirlikleri
+bae$
+kuveyt
+azerbaycan
+kazakistan
+özbekistan
+gürcistan
+nijerya
+güney afrika
+fed$
+fed'
+avrupa merkez bankası
+amb$
+ecb$
+boj$
+new york borsası
+wall street
+nasdaq
+dow jones
+s&p
+nikkei
+dax$
+ftse
+avrupa borsaları
+asya borsaları
+şanghay
+hong kong
+londra
+frankfurt
+tokyo
+pekin
+moskova
+washington
+beyaz saray
+biden
+trump
+putin
+lagarde
+powell
+
+[turkiye]
+türkiye
+türk
+-türkmen
+tl$
+tl'
+türk lirası
+lira
+borsa istanbul
+bist
+tcmb
+türkiye cumhuriyet merkez bankası
+hazine
+istanbul
+ankara
+izmir
+anadolu

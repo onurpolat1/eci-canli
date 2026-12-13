@@ -1,0 +1,20 @@
+# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# v1 — pilot (Kasım 2026) başlık ve girişlerine bakılarak elle yazıldı; doğrulanmadı
+cop31
+iklim değişikliği
+iklim finansman
+iklim hedef
+iklim taahhüt
+iklim riski
+iklim anlaşması
+iklim eylem
+iklim fonu
+iklim kriz
+elektrifikasyon
+sürdürülebilir
+yeşil dönüşüm
+yeşil mutabakat
+yeşil finansman
+karbon
+temiz enerji
+adil geçiş

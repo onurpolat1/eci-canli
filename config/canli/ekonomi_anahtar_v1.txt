@@ -1,0 +1,173 @@
+# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# v1 — dondu (2026-12-09); 2026-12-02 dosyalarında elle sayıma göre tahmini kesinlik %80–90; değişiklik yeni sürüm (v2) gerektirir
+# Eşleşme normalise sonrası altdizgedir (sözcük sınırı yok); bu yüzden tek sözcükler yerine ekonomiye özgü ifadeler seçildi.
+# Başka sözcüklerin içinde geçen ya da gündelik dilde ekonomi dışı kullanılan sözcükler (kur, zam, altın, hisse, rezerv,
+# tüfe, ticaret, bütçe, banka, kredi, hazine, borç, sanayi, üretim, emekli, toptan, bono...) tek başına yok.
+# Başka bir listeli terimi içeren terim eklenmez (testle denetlenir).
+ekonomi
+enflasyon
+deflasyon
+pahalılı
+fiyatlar
+fiyat artış
+fiyat endeks
+fiyat istikrarı
+faiz
+merkez bankası
+tcmb
+bddk
+dolar
+döviz
+kur korumalı
+kur riski
+gram altın
+ons altın
+çeyrek altın
+altın fiyat
+ham petrol
+petrol fiyat
+brent petrol
+akaryakıt fiyat
+akaryakıt zam
+akaryakıta zam
+benzine zam
+motorine zam
+benzin fiyat
+motorin fiyat
+doğalgaz fiyat
+doğal gaz fiyat
+doğalgaza zam
+doğal gaza zam
+elektriğe zam
+elektrik tarifesi
+zamla
+zamlı
+zammı
+zam geldi
+zam yağmuru
+zam oranı
+borsa
+bist 100
+hisse senet
+hisse sened
+halka arz
+tahvil
+hazine bono
+hazine ihale
+hazine nakit
+swap anlaşma
+güven endeksi
+yatırım teşvik
+yabancı yatırım
+yatırım fon
+yatırımcı
+sermaye piyasası
+sermaye girişi
+temettü
+bankacılı
+bankalar
+ziraat bankası
+dünya bankası
+konut kredi
+ihtiyaç kredi
+kredi kartı
+kredi notu
+kredi büyüme
+tüketici kredi
+mevduat
+borç stoku
+dış borç
+dış borc
+kamu borc
+kamu borç
+borçlanma
+tasarruf oranı
+tasarruf paketi
+tasarruf tedbir
+ihracat
+ithalat
+dış ticaret
+ticaret açığı
+ticaret hacmi
+ticaret bakanlığı
+ticaret odası
+ticaret savaş
+cari açık
+cari açığ
+cari denge
+ödemeler dengesi
+bütçe açık
+bütçe açığ
+bütçe dengesi
+bütçe görüşme
+bütçe kanun
+bütçe teklifi
+merkezi yönetim bütçe
+maliye bakan
+maliye politika
+vergi
+teşvik belgesi
+teşvik paketi
+asgari ücret
+memur maaş
+emekli maaş
+emekli ayl
+emekli ikramiye
+bayram ikramiye
+bireysel emeklili
+emeklilik yaşı
+erken emeklili
+yaşa takılan
+maaş artış
+maaş promosyon
+maaşlara
+refah payı
+toplu sözleşme
+sgk
+bağkur
+işsizli
+işsiz sayısı
+istihdam
+işgücü
+büyüme oranı
+büyüme rakam
+büyüme tahmin
+büyüme verisi
+gsyih
+gsyh
+sanayi üretim
+sanayici
+sanayi odası
+imalat sanayi
+imalat pmi
+üretici fiyat
+cirosu
+ciroları
+iflas
+konkordato
+resesyon
+durgunlu
+tüketici güven
+tüketici fiyat
+tüketici harcama
+perakende satış
+perakende sektör
+toptan eşya
+toptan fiyat
+toptan satış
+piyasalar
+piyasa değeri
+piyasa beklenti
+serbest piyasa
+satın alma gücü
+alım gücü
+geçim sıkıntısı
+yaşam maliyeti
+esnaf kredi
+esnaf odası
+konut fiyat
+konut satış
+kira artış
+turizm geliri
+özelleştirme
+tüik

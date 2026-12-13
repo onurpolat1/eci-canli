@@ -1,0 +1,35 @@
+name: Nabız
+on:
+  schedule:
+    - cron: "37 5 * * 1" # pazartesi 08:37 TSİ
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nabiz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: veri
+          path: veri
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kod=0
+          mesaj=$(uv run --no-sync eci-canli nabiz --cikti veri/canli.json) || kod=$?
+          echo "$mesaj"
+          if [ "$kod" -eq 0 ]; then exit 0; fi
+          if [ "$kod" -ne 1 ]; then exit "$kod"; fi
+          acik=$(gh issue list --state open --json title --jq '[.[] | select(.title == "güncelleme gecikti")] | length')
+          if [ "$acik" -eq 0 ]; then gh issue create --title "güncelleme gecikti" --body "$mesaj"; fi

@@ -1,0 +1,50 @@
+{
+  "alpha": 0.06451612903225806,
+  "arastirma_commit": "91291fffdc8891443838a5bbbdd6bda21856f46c",
+  "az_haber": "yok",
+  "basliklar_acik": false,
+  "dogrulama": {
+    "dogrulandi": false,
+    "n": null,
+    "tarih": null,
+    "text_field": "title"
+  },
+  "ewa_baslangic": {
+    "E": 0.06500812996192307,
+    "M": null,
+    "S": null,
+    "tarih": "2026-11-30"
+  },
+  "filtreler": {
+    "notr_yarim": 0.2,
+    "sablon": "9e65fa7f141e8b6d5fb19b28c34335774bee7fa3a48a8df918c12e9dba734215",
+    "yabanci": "f40b5732c273e4c8a8be9e30c92af4f9466c8ad3d897786e0b61adc4289ca958"
+  },
+  "konu_listeleri": {
+    "ekonomi_disi": "cd5a5625c3c1ba4f3c3336d1997dbf9eb8f5a10176368b36c12301ca99c998a9",
+    "guven_anket": "349b0c1cdb0bcfb31368d0ceba243933b0cd0d71c23ff235fcbd10e89d5134c0",
+    "olay_iklim": "8052725f17468e1b548b211279fb790c99d8a603c277ab3b04dce7bbacf69da1",
+    "resmi_veri": "5c10141fe3286edf3f55c2deba5f8105b4940d5818491e7f9331fe9a85dde102"
+  },
+  "model": "savasy/bert-base-turkish-sentiment-cased",
+  "model_revizyon": "f6070864c69990a669bf9b8c659a0093062d73e8",
+  "mu_ref": 0.09646540410202234,
+  "referans": {
+    "baslangic": "2019-10-01",
+    "bitis": "2024-09-30",
+    "snapshot": "gdelt_gkg-5b9fb784ae75"
+  },
+  "secim_listeleri": {
+    "ekonomi_anahtar": "659e1b8bb8876b51b653455bbd1f08f5de93a78d79b934977df5d542ecc908e9",
+    "ekonomi_dislama": "79aede732284700467ab347d2e0ef81a8e69cd021e008f26f49b275ce79c188d"
+  },
+  "sigma_ref": 0.06130826498005258,
+  "skorlama": {
+    "batch_size": 16,
+    "max_len": 512,
+    "siralama": "uzunluk_kararli",
+    "torch_threads": 4
+  },
+  "surum_sema": 3,
+  "yontem_surum": "canli-baslik-v2"
+}

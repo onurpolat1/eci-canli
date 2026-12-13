@@ -1,0 +1,28 @@
+# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# v1 — dondu (2026-12-09); 2026-12-02 dosyalarında elle sayıma göre tahmini kesinlik %80–90; değişiklik yeni sürüm (v2) gerektirir
+# Biçim: <terim> | <dışlayıcı1>, <dışlayıcı2>, ...   (<terim> anahtar listesinde bulunmalı; "*" her terime uygulanır)
+# Bir başlıkta terim eşleşse bile, o terimin (ya da "*") dışlayıcılarından biri başlıkta geçiyorsa o terim sayılmaz.
+# Dışlayıcı eşleşmesi normalise sonrası sözcük BAŞI eşleşmesidir: "maç" -> "maçı/maçta" eşleşir, "amaç" eşleşmez.
+# Koruyucu: `!` önekli öğe ("!ekonomik cinayet") dışlayıcı değildir; başlıkta geçerse aynı terimin dışlayıcıları o başlık için yok sayılır
+# (kapsam: aynı terimin tüm satırları; "*" koruyucuları yalnız "*" dışlayıcılarını korur).
+# Anahtar terimin kendisi altdizge eşleşmesi olarak kalır (araştırma keyword_filter ile aynı).
+# Tam sözcük sözdizimi: sonu `$` ile biten dışlayıcı yalnızca tam sözcük olarak eşleşir ('konser$' -> 'konser', 'konserve' değil).
+# Bilinen sınır: kısa dışlayıcılar sözcük başında kalır ama uzantıları da yakalar; çakışma olursa `$` kullan.
+# Başlangıç kümesi küçük tutuldu.
+# Transfer ara yolu: "dolar transferi" gibi isim kullanımları geçer; fiil kalıpları (transfer etti/oldu/edildi/yaptı/döneminde) düşer.
+# Spor/eğlence bağlamında "dolar" (transfer bedeli, bilet, sözleşme) ekonomi haberi değildir.
+dolar | futbol, futbolcu, maç, kulüp, kulüb, konser$, konseri, konserde, konsere, bilet, festival, sinema, bonservis, teknik direktör, sözleşme imzala, transfer ücret, transfer bedel, transfer etti, transfer oldu, transfer edildi, transfer yaptı, transfer döneminde, forma giy, stadyum, taraftar
+# "fiyat" türü terimler bilet/ürün fiyatı haberlerinde de geçer.
+fiyatlar | futbol, maç, kulüp, kulüb, bilet, konser$, konseri, konserde, konsere, festival, sinema
+fiyat artış | futbol, maç, kulüp, kulüb, bilet, konser$, konseri, konserde, konsere, festival, sinema
+# "vergi" suç/yargı haberlerinde ekonomi göstergesi değildir.
+vergi | kaçır, gözaltı, tutuklan
+# Genel ("*") dışlayıcılar: suç/yargı, yarışma/magazin, spor. Suç sözcükleri kullanıcı sözcükleriyle sözcük BAŞI eşleşir
+# (cinayet, öldür, bıçak, silahlı, gözaltı, tutuklan); makro karşı örnekler `!` koruyucularla kurtarılır.
+#  - "ünlü" yalnız "ünlü çift" ("ünlü ekonomist" geçer); "yarışma" yalnız program/yarışmacı biçimleri ("yarışma gücü" geçer).
+#  - "gözaltı"/"tutuklan" sözcük başı: "Vergi kaçakçılığı operasyonu: 12 gözaltı" düşer (suç haberi).
+#  - "survivor$", "nba$" tam sözcük ("survivorship bias", "Dünya Bankası" geçer).
+* | cinayet, öldür, bıçak, silahlı, gözaltı, tutuklan, yarışmacı, yarışması, yarışmada, yarışmaya, yarışmayı, yarışmanın, magazin, ünlü çift, gelinim mutfakta, masterchef, survivor$, nba$, süper lig, maç sonucu, maçın sonucu, !ekonomik cinayet, !silahlı kuvvet, !bıçak sırtı, !üretimi öldür, !yatırımı öldür, !ekonomiyi öldür
+# "cari/bütçe açık" altdizge olarak "açıklama/açıklandı/açıkladı" ile de eşleşir; açıklama biçimleri dışlanır, "açıkları" geçer.
+cari açık | cari açıklama, cari açıklan, cari açıkladı
+bütçe açık | bütçe açıklama, bütçe açıklan, bütçe açıkladı

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:">
+<meta name="color-scheme" content="light dark">
+<title>Yöntem notu – Canlı başlık endeksi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<p class="bant">Doğrulanmamış taslak — deneysel</p>
+<main>
+  <p><a href="index.html">← Canlı başlık endeksi</a></p>
+  <h1>Yöntem notu</h1>
+  <p class="ikincil">Bu not canli-baslik-v2 sürümünü anlatır. Endeks deneyseldir; elle etiketlenmiş başlıklarla henüz doğrulanmamıştır.</p>
+
+  <h2>Kaynak ve seçim</h2>
+  <p>Haberler, GDELT’in 15 dakikada bir yayımladığı GKG 2.1 çeviri dosyalarından alınır; yalnızca Türkçe kaynaklar kullanılır. Bu dosyalara erişilemezse GDELT DOC 2.0 yedek olarak denenir. Haberin günü, GDELT’in haberi işlediği ana göre belirlenir; bu an yayın saati değildir.</p>
+  <p>Ekonomi haberleri, başlıktaki anahtar sözcüklerle seçilir. Küçük bir örneğin elle sayımına göre listenin tahmini kesinliği %80–90’dır: seçilen haberlerin yaklaşık %10–20’si ekonomi dışı olabilir. Sayfada haber başlıkları gösterilmez.</p>
+  <p>Şu haberler listede soluk görünür ve endekse girmez:</p>
+  <ul>
+    <li><strong>konu dışı, güven/anket:</strong> ekonomi dışı konular ve güven endekslerinin kendisi hakkındaki haberler.</li>
+    <li><strong>kopya:</strong> başlığı, son 48 saatte görülmüş bir başlıkla neredeyse aynı olan haber (üç sözcüklük parçalarda Jaccard benzerliği yaklaşık 0,9 ve üstü). İlk görülen haber sayılır. Aynı olayı farklı başlıkla veren haberler birleştirilmez.</li>
+    <li><strong>şablon:</strong> sayı ve tarihler silindiğinde referans döneminde en az 30 ayrı günde geçen başlıklar (ör. günlük fiyat bültenleri).</li>
+    <li><strong>yabancı ekonomi:</strong> yabancı bir ülke ya da kurumu anan, Türkiye’yi anmayan başlıklar.</li>
+    <li><strong>geç geldi:</strong> günü kesinleştikten sonra gelen haber.</li>
+  </ul>
+
+  <h2>Etiket</h2>
+  <p>Her başlığı açık kaynaklı bir Türkçe duygu modeli (<code>savasy/bert-base-turkish-sentiment-cased</code>) skorlar. Model ekonomi haberiyle eğitilmemiştir. p olumlu olma olasılığıysa: |p − 0,5| &lt; 0,2 için etiket 0 (nötr), bunun dışında p &gt; 0,5 için +1, aksi halde −1’dir.</p>
+
+  <h2>Endeks</h2>
+  <p>b<sub>t</sub>, t günündeki etiketlerin ortalamasıdır. Bu ortalama üstel ağırlıkla yumuşatılır ve referans dönemine göre ölçeklenir:</p>
+  <p class="formul">E<sub>t</sub> = α · b<sub>t</sub> + (1 − α) · E<sub>t−1</sub>, α = 2/(30 + 1)<br>Endeks<sub>t</sub> = 100 + 10 · (E<sub>t</sub> − μ<sub>ref</sub>) / σ<sub>ref</sub></p>
+  <p>μ<sub>ref</sub> ve σ<sub>ref</sub>, aynı kaynaktan ve aynı kuralla hesaplanan Ekim 2019 – Eylül 2024 serisinin ortalaması ve standart sapmasıdır. Endeksin 100 olması tonun bu dönemin ortalamasında olduğunu, 110 olması ortalamanın bir standart sapma üstünde olduğunu gösterir. Haber gelmeyen gün endeksi değiştirmez.</p>
+  <p>Gün sınırı Türkiye saatine (TSİ) göredir. Bir günün değeri ertesi gün 06:00’da kesinleşir; o ana kadar “geçici”dir.</p>
+
+  <h2>Haberin endekse etkisi</h2>
+  <p>Gösterilen etki, haberin geldiği anda endekse yaptığı katkıdır. s haberin etiketi, n o gün daha önce sayılan haber sayısı, b o ana kadarki ortalama ise:</p>
+  <p class="formul">Etki = α · (s − b)/(n + 1) · 10/σ<sub>ref</sub><br>Günün ilk haberi için: α · (s − E<sub>t−1</sub>) · 10/σ<sub>ref</sub></p>
+  <p>Bir günün katkılarının toplamı, o günkü endeks değişimine eşittir. Tek tek katkılar haberlerin geliş sırasına bağlıdır; gün ilerledikçe küçülür. Mutlak değeri 0,005 puandan küçük etkiler “≈0” yazılır. 00:00–06:00 arasında gelen haberin etkisi, önceki gün kesinleşince hesaplanır (“06:00’da katılacak”).</p>
+
+  <h2>Az haberli günler</h2>
+  <p>Hafta sonları daha az haber gelir. Üç seçenek hazırdır; şu an <code>yok</code> kullanılır, son karar verilmemiştir.</p>
+  <ul>
+    <li><code>yok</code>: her gün aynı ağırlığı alır (yukarıdaki formül).</li>
+    <li><code>nw</code>: günler haber sayısıyla ağırlıklandırılır. E<sub>t</sub> = S<sub>t</sub>/M<sub>t</sub>; S<sub>t</sub> etiket toplamının, M<sub>t</sub> haber sayısının üstel ortalamasıdır.</li>
+    <li><code>pzt</code>: hafta sonu haberleri pazartesi gününe sayılır.</li>
+  </ul>
+
+  <h2>Geriye dönük deneme</h2>
+  <p>Bu sürüm, sonuçlar görülmeden <strong>önceden yazılmış ölçütü sağlamadı</strong>. Ölçüt iki koşulun birlikte sağlanmasını istiyordu:</p>
+  <ul>
+    <li><strong>Olay testi: sağlanmadı.</strong> Dört olaydan (Covid 2020, kur krizi 2021, deprem 2023, politika dönüşü 2023) en az üçünde belirgin düşüş bekleniyordu; yalnızca Covid’de görüldü.</li>
+    <li><strong>Aylık değişim: sağlandı.</strong> Endeksin aylık değişimi ile TÜİK ekonomik güven endeksinin bir sonraki aydaki değişimi arasındaki korelasyon 0,41’dir (Ekim 2019 – Kasım 2026); önceki sürümde 0,40’tı. Aradaki fark küçüktür.</li>
+  </ul>
+  <p>İki serinin düzeyleri arasında ilişki bulunmadı (korelasyon −0,02). Endeks, TÜİK endeksinin tahmini ya da yerine geçen bir ölçü olarak kullanılmamalıdır.</p>
+
+  <h2>Veri boşlukları</h2>
+  <p>GDELT bazı dönemlerde eksiktir (ör. Haziran 2025). Yayımlanmayan bir dosya 24 saat boyunca yeniden denenir; gelmezse o haberler endekse girmez.</p>
+
+  <footer class="ikincil"><p>Haber kaynağı: <a href="https://www.gdeltproject.org/" rel="noopener noreferrer" target="_blank">The GDELT Project</a>. Resmi veri: TÜİK, TCMB EVDS aracılığıyla.</p></footer>
+</main>
+</body>
+</html>
