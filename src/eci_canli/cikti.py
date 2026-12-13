@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # Kaynak: sentiment-eci (yeni; araştırma karşılığı yok) @ 1eafb83
 """``canli.json``: durumdan üretim ve sözleşme denetimi (tasarım notu §6)."""
 from __future__ import annotations
@@ -11,7 +11,7 @@ from datetime import date, datetime, timedelta
 from eci_canli.akis import KOPYA
 from eci_canli.durum import BIR_GUN, Durum
 from eci_canli.endeks import EndeksDurumu
-from eci_canli.resmi import resmi_degerleri_denetle
+from eci_canli.resmi import endeksleri_denetle, resmi_degerleri_denetle
 from eci_canli.zaman import TZ, gun
 
 SURUM_SEMA = 1
@@ -25,12 +25,13 @@ BEKLEME = "06:00'da katılacak"  # günü henüz açılamayan haber (önceki gü
 # Sözleşme: nesne -> alan adları (tam küme)
 ALANLAR = {
     "kok": {"surum_sema", "guncelleme", "yontem", "dogrulama", "bugun", "dun", "seri", "resmi", "resmi_kaynak",
-            "haberler", "kapsam"},
+            "resmi_endeksler", "haberler", "kapsam"},
     "yontem": {"surum", "arastirma_commit", "model", "model_revizyon", "az_haber", "alpha", "mu_ref", "sigma_ref",
                "konu_listeleri", "filtreler", "filtre_notu"},
     "dogrulama": {"dogrulandi", "n", "tarih", "text_field"},
     "gun": {"tarih", "deger", "n", "gecici"},
     "resmi_kaynak": {"kaynak", "seri", "cekim_zamani"},
+    "endeks": {"ad", "kurum", "seri", "degerler"},
     "haber": {"id", "zaman", "yayinci", "baslik", "url", "etiket", "endekse_girdi", "neden", "etki_puan",
               "etki_metin", "olay_iklim"},
     "kapsam": {"bekleyen_damga", "birakilan_damga", "kaynak"},
@@ -89,6 +90,7 @@ def canli_json(parametre: dict, d: Durum, simdi: datetime, kaynak: str, resmi: d
         "seri": seri,
         "resmi": resmi["degerler"] if resmi else [],
         "resmi_kaynak": {k: resmi[k] for k in ("kaynak", "seri", "cekim_zamani")} if resmi else None,
+        "resmi_endeksler": resmi.get("endeksler", []) if resmi else [],
         "haberler": haberler,
         "kapsam": {"bekleyen_damga": len(d.bekleyen), "birakilan_damga": d.birakilan, "kaynak": kaynak},
     }
@@ -179,6 +181,7 @@ def sema_denetle(d: dict) -> None:
     _ister(d["dun"] == s[-2], "dun, serinin sondan ikinci günü olmalı")
     try:
         resmi_degerleri_denetle(d["resmi"])
+        endeksleri_denetle(d["resmi_endeksler"])
     except ValueError as e:
         raise SemaHatasi(f"canli.json: {e}") from None
     if d["resmi_kaynak"] is not None:

@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # Kaynak: docs/canli-akis-tasarim-notu.md §3 @ cad746d
 """İstanbul günü ataması ve D+1 06:00 TSİ kesinleşme."""
 from __future__ import annotations

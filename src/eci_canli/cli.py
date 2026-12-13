@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # Kaynak: sentiment-eci src/eci/cli.py (iskelet) @ 5da5d12; değiştirirken eşdeğerlik testini güncelle
 """eci-canli komut satırı."""
 from __future__ import annotations
@@ -53,7 +53,7 @@ def _kur() -> argparse.ArgumentParser:
     g.add_argument("--cikti", default=str(VARSAYILAN_CIKTI), help="canli.json yolu")
     g.add_argument("--resmi", help="resmi.json yolu (varsayılan: --cikti dizininde resmi.json)")
     g.add_argument("--listeler", default=str(KOK), help="config/canli ve config/topics dizinlerini içeren kök")
-    r = alt.add_parser("resmi", help="TÜİK ekonomik güven endeksini EVDS'ten çeker (EVDS_API_KEY gerekir)")
+    r = alt.add_parser("resmi", help="resmi güven endekslerini EVDS'ten çeker (EVDS_API_KEY gerekir)")
     r.add_argument("--cikti", required=True, help="resmi.json yolu")
     n = alt.add_parser("nabiz", help="son güncelleme 2 saatten eskiyse çıkış 1")
     n.add_argument("--cikti", default=str(VARSAYILAN_CIKTI), help="canli.json yolu")
@@ -108,16 +108,16 @@ def guncelle(a, simdi=_simdi, cekici=None, skorlayici=None) -> int:
 def resmi_komutu(a, oturum=None, simdi=_simdi) -> int:
     an = simdi()
     try:
-        degerler = resmi.resmi_cek(oturum=oturum, simdi=an)
+        endeksler = resmi.resmi_cek(oturum=oturum, simdi=an)
     except resmi.AnahtarYok as e:
         return _hata(e, 2)
     except resmi.ResmiHatasi as e:
         return _hata(e, 1)
     try:
-        resmi.resmi_yaz(Path(a.cikti), degerler, an)
+        resmi.resmi_yaz(Path(a.cikti), endeksler, an)
     except OSError as e:
         return _hata(_yazma_hatasi(e), 1)
-    print(f"Yazıldı: {a.cikti} ({len(degerler)} ay, son ay {degerler[-1]['ay']})")
+    print(f"Yazıldı: {a.cikti} ({len(endeksler)} endeks, son ay {endeksler[0]['degerler'][-1]['ay']})")
     return 0
 
 

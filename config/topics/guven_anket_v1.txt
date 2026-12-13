@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # v1 — pilot (Kasım 2026) başlık ve girişlerine bakılarak elle yazıldı; doğrulanmadı
 güven endeksi
 tüketici güveni

@@ -19,7 +19,7 @@
   <h2>Kaynak ve seçim</h2>
   <p>Haberler, GDELT’in 15 dakikada bir yayımladığı GKG 2.1 çeviri dosyalarından alınır; yalnızca Türkçe kaynaklar kullanılır. Bu dosyalara erişilemezse GDELT DOC 2.0 yedek olarak denenir. Haberin günü, GDELT’in haberi işlediği ana göre belirlenir; bu an yayın saati değildir.</p>
   <p>Ekonomi haberleri, başlıktaki anahtar sözcüklerle seçilir. Küçük bir örneğin elle sayımına göre listenin tahmini kesinliği %80–90’dır: seçilen haberlerin yaklaşık %10–20’si ekonomi dışı olabilir. Sayfada haber başlıkları gösterilmez.</p>
-  <p>Şu haberler listede soluk görünür ve endekse girmez:</p>
+  <p>Şu haberler endekse girmez; haber listesinde “Yalnız endekse girenler” kapatılınca soluk görünür:</p>
   <ul>
     <li><strong>konu dışı, güven/anket:</strong> ekonomi dışı konular ve güven endekslerinin kendisi hakkındaki haberler.</li>
     <li><strong>kopya:</strong> başlığı, son 48 saatte görülmüş bir başlıkla neredeyse aynı olan haber (üç sözcüklük parçalarda Jaccard benzerliği yaklaşık 0,9 ve üstü). İlk görülen haber sayılır. Aynı olayı farklı başlıkla veren haberler birleştirilmez.</li>
@@ -58,10 +58,18 @@
   </ul>
   <p>İki serinin düzeyleri arasında ilişki bulunmadı (korelasyon −0,02). Endeks, TÜİK endeksinin tahmini ya da yerine geçen bir ölçü olarak kullanılmamalıdır.</p>
 
-  <h2>Veri boşlukları</h2>
-  <p>GDELT bazı dönemlerde eksiktir (ör. Haziran 2025). Yayımlanmayan bir dosya 24 saat boyunca yeniden denenir; gelmezse o haberler endekse girmez.</p>
+  <section id="sinirlamalar" aria-labelledby="sinirlama-baslik">
+  <h2 id="sinirlama-baslik">Bilinen sınırlamalar</h2>
+  <ul>
+    <li><strong>Model alan uyumsuzluğu.</strong> Duygu modeli ekonomi haberiyle eğitilmedi; başlığın tonu ekonomik anlamıyla örtüşmeyebilir.</li>
+    <li><strong>Şablon ve yabancı haber.</strong> Fiyat bülteni gibi şablon başlıklar ve yabancı ülke haberleri kural tabanlı süzgeçle azaltılır, tamamen giderilmez. Türkiye’yi adıyla anmayan bazı yerli haberler de yanlışlıkla dışarıda kalabilir.</li>
+    <li><strong>Veri boşlukları.</strong> GDELT bazı dönemlerde eksiktir (ör. Haziran 2025). Yayımlanmayan bir dosya 24 saat boyunca yeniden denenir; gelmezse o haberler endekse girmez.</li>
+    <li><strong>Seçim kesinliği yaklaşık %80–90.</strong> Seçilen haberlerin yaklaşık %10–20’si ekonomi dışı olabilir.</li>
+    <li><strong>TÜİK ile ilişki zayıf.</strong> Düzeyler arasında ilişki yoktur (korelasyon yaklaşık 0). Aylık değişimlerde endeks TÜİK’ten yaklaşık bir ay önce hareket eder (korelasyon yaklaşık 0,4). Dört büyük olaydan yalnızca Covid’de belirgin düştü.</li>
+  </ul>
+  </section>
 
-  <footer class="ikincil"><p>Haber kaynağı: <a href="https://www.gdeltproject.org/" rel="noopener noreferrer" target="_blank">The GDELT Project</a>. Resmi veri: TÜİK, TCMB EVDS aracılığıyla.</p></footer>
+  <footer class="ikincil"><p>Haber kaynağı: <a href="https://www.gdeltproject.org/" rel="noopener noreferrer" target="_blank">The GDELT Project</a>. Resmi veri: TÜİK ve TCMB, TCMB EVDS aracılığıyla.</p></footer>
 </main>
 </body>
 </html>

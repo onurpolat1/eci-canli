@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # Kaynak: sentiment-eci (yeni; araştırma karşılığı yok) @ 1eafb83
 """Canlı turun çekicisi: GKG çeviri dosyaları (birincil), tümüyle erişilemezse DOC 2.0 (yedek)."""
 from __future__ import annotations

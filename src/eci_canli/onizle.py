@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # Kaynak: sentiment-eci (yeni; araştırma karşılığı yok) @ Görev 7
 """Sayfanın yerel önizlemesi: site dosyaları + uydurma (ya da verilen) ``canli.json``. Ağ kullanmaz."""
 from __future__ import annotations
@@ -12,6 +12,7 @@ from pathlib import Path
 from eci_canli import cikti as ck
 from eci_canli.akis import KOPYA
 from eci_canli.endeks import bicim
+from eci_canli.resmi import AY_SAYISI, ENDEKS_AY, ENDEKSLER
 from eci_canli.zaman import TZ, gun
 
 SITE_DOSYALARI = ("index.html", "stil.css", "sayfa.js", "yontem.html")
@@ -30,13 +31,15 @@ def _haber(no: str, zaman: datetime, i: int, bekler: bool) -> dict:
             "etki_metin": ck.BEKLEME if etki is None else bicim(etki), "olay_iklim": i % 11 == 3 and neden is None}
 
 
-def _aylar(bugun) -> list[dict]:
-    """Bugünden önceki dört ay; değerler uydurmadır."""
-    y, a, sonuc = bugun.year, bugun.month, []
-    for v in (98.4, 97.3, 101.3, 100.6):
+def _endeksler(bugun) -> list[dict]:
+    """Bugünden önceki 13 ay; değerler uydurmadır."""
+    y, a, aylar = bugun.year, bugun.month, []
+    for _ in range(ENDEKS_AY):
         y, a = (y - 1, 12) if a == 1 else (y, a - 1)
-        sonuc.append({"ay": f"{y}-{a:02d}", "deger": v})
-    return sonuc[::-1]
+        aylar.insert(0, f"{y}-{a:02d}")
+    return [{"ad": ad, "kurum": kurum, "seri": f"ORNEK{j}", "degerler": [
+        {"ay": ay, "deger": round(98 - 6 * j + 2.5 * math.sin(i / 2 + j), 2)} for i, ay in enumerate(aylar)]}
+        for j, (ad, kurum, _) in enumerate(ENDEKSLER)]
 
 
 def ornek(simdi: datetime) -> dict:
@@ -46,7 +49,7 @@ def ornek(simdi: datetime) -> dict:
     seri = [{"tarih": (bugun - timedelta(days=ck.SERI_GUN - 1 - i)).isoformat(),
              "deger": round(99 + 4 * math.sin(i / 11) + 1.2 * math.sin(i / 2.3), 4), "n": 380 + 37 * i % 90,
              "gecici": i == ck.SERI_GUN - 1 or (erken and i == ck.SERI_GUN - 2)} for i in range(ck.SERI_GUN)]
-    haberler = []
+    haberler, endeksler = [], _endeksler(bugun)
     for i in range(int(timedelta(hours=ck.HABER_SAAT) / HABER_ARALIGI)):
         z = an - i * HABER_ARALIGI
         haberler.append(_haber(str(i), z, i, erken and gun(z) == bugun))
@@ -57,7 +60,8 @@ def ornek(simdi: datetime) -> dict:
                    "konu_listeleri": {}, "filtreler": {"sablon": "0" * 64, "yabanci": "0" * 64, "notr_yarim": 0.2},
                    "filtre_notu": ck.filtre_notu({"sablon": "0" * 64})},
         "dogrulama": {"dogrulandi": False, "n": None, "tarih": None, "text_field": "title"},
-        "bugun": seri[-1], "dun": seri[-2], "seri": seri, "resmi": _aylar(bugun),
+        "bugun": seri[-1], "dun": seri[-2], "seri": seri, "resmi": endeksler[0]["degerler"][-AY_SAYISI:],
+        "resmi_endeksler": endeksler,
         "resmi_kaynak": {"kaynak": "örnek veri", "seri": "ORNEK", "cekim_zamani": an.isoformat(timespec="seconds")},
         "haberler": haberler, "kapsam": {"bekleyen_damga": 2, "birakilan_damga": 0, "kaynak": "gkg"},
     }

@@ -1,6 +1,6 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # Kaynak: sentiment-eci src/eci/adapters/evds.py @ 1eafb83; uç nokta ve başlık biçimi oradan alındı
-"""TÜİK Ekonomik Güven Endeksi'nin son aylarını TCMB EVDS'ten çeker (``resmi.json``).
+"""Üç resmi güven endeksinin son aylarını TCMB EVDS'ten çeker (``resmi.json``). İlki TÜİK Ekonomik Güven'dir.
 
 Anahtar yalnız ortam değişkeninden okunur ve yalnız ``key`` istek başlığında gönderilir. Hata mesajları URL,
 başlık, yanıt gövdesi ya da alttaki istisnanın metnini içermez.
@@ -20,8 +20,12 @@ from eci_canli.zaman import TZ
 BASE_URL = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
 SERI = "TP.EKONGUV.EKGE"  # mevsimsellikten arındırılmamış
 KAYNAK = "TCMB EVDS, TÜİK"
-AY_SAYISI = 4
-GERI = timedelta(days=370)  # yayım gecikmesi ve eksik aylar için pay
+# (ad, kurum, EVDS kodu); ilki ana seridir ve zorunludur. Kodlar config/evds.yaml'dan.
+ENDEKSLER = (("Ekonomik güven", "TÜİK", SERI), ("Tüketici güveni", "TÜİK", "TP.TG2.Y01"),
+             ("Reel kesim güveni", "TCMB", "TP.GY1.N2"))
+AY_SAYISI = 4  # `degerler` (eski alan)
+ENDEKS_AY = 13
+GERI = timedelta(days=460)  # yayım gecikmesi ve eksik aylar için pay
 _AY = re.compile(r"(\d{4})-(\d{1,2})")
 
 
@@ -68,12 +72,13 @@ def _ayikla(govde, seri: str) -> tuple[list[dict], str | None]:
             degerler[f"{m[1]}-{int(m[2]):02d}"] = v
     if not degerler:
         return [], "EVDS serisi yanıtta yok ya da bütün değerleri eksik"
-    return [{"ay": a, "deger": degerler[a]} for a in sorted(degerler)[-AY_SAYISI:]], None
+    return [{"ay": a, "deger": degerler[a]} for a in sorted(degerler)[-ENDEKS_AY:]], None
 
 
-def resmi_cek(seri: str = SERI, oturum=None, anahtar_ortam: str = "EVDS_API_KEY",
+def resmi_cek(oturum=None, anahtar_ortam: str = "EVDS_API_KEY",
               simdi: datetime | None = None) -> list[dict]:
-    """Değeri olan son 4 ay: [{ay: "YYYY-AA", deger}], eskiden yeniye."""
+    """[{ad, kurum, seri, degerler}]; degerler değeri olan son 13 ay, eskiden yeniye. Ana seri yoksa ResmiHatasi,
+    öbür serilerden okunamayan atlanır."""
     anahtar = os.environ.get(anahtar_ortam, "").strip()
     if not anahtar:
         raise AnahtarYok(f"{anahtar_ortam} tanımlı değil")
@@ -82,19 +87,25 @@ def resmi_cek(seri: str = SERI, oturum=None, anahtar_ortam: str = "EVDS_API_KEY"
 
         oturum = requests.Session()
     bitis = (simdi or datetime.now(timezone.utc)).astimezone(TZ).date()
-    url = (f"{BASE_URL}series={seri}&startDate={bitis - GERI:%d-%m-%Y}&endDate={bitis:%d-%m-%Y}"
+    url = (f"{BASE_URL}series={'-'.join(s for _, _, s in ENDEKSLER)}&startDate={bitis - GERI:%d-%m-%Y}&endDate={bitis:%d-%m-%Y}"
            "&type=json&frequency=5")
     govde, hata = _istek(oturum, url, anahtar)
-    if hata is None:
-        sonuc, hata = _ayikla(govde, seri)
+    sonuc = []
+    for ad, kurum, seri in ENDEKSLER if hata is None else ():
+        degerler, h = _ayikla(govde, seri)
+        if h is None:
+            sonuc.append({"ad": ad, "kurum": kurum, "seri": seri, "degerler": degerler})
+        elif seri == SERI:
+            hata = h
+            break
     if hata is not None:
         raise ResmiHatasi(hata)
     return sonuc
 
 
-def resmi_yaz(yol: Path, degerler: list[dict], simdi: datetime, seri: str = SERI) -> dict:
-    d = {"kaynak": KAYNAK, "seri": seri, "cekim_zamani": simdi.astimezone(TZ).isoformat(timespec="seconds"),
-         "degerler": degerler}
+def resmi_yaz(yol: Path, endeksler: list[dict], simdi: datetime) -> dict:
+    d = {"kaynak": KAYNAK, "seri": SERI, "cekim_zamani": simdi.astimezone(TZ).isoformat(timespec="seconds"),
+         "degerler": endeksler[0]["degerler"][-AY_SAYISI:], "endeksler": endeksler}
     atomik_yaz([(Path(yol), json.dumps(d, ensure_ascii=False, indent=2, allow_nan=False) + "\n")])
     return d
 
@@ -105,15 +116,28 @@ def resmi_oku(yol: Path) -> dict | None:
         d = json.loads(Path(yol).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return None
-    if not isinstance(d, dict) or set(d) != {"kaynak", "seri", "cekim_zamani", "degerler"}:
+    if not isinstance(d, dict) or set(d) - {"endeksler"} != {"kaynak", "seri", "cekim_zamani", "degerler"}:
         raise ValueError("resmi.json beklenen alanları içermiyor")
+    d.setdefault("endeksler", [])  # 2026-12-13 öncesi biçim
     resmi_degerleri_denetle(d["degerler"])
+    endeksleri_denetle(d["endeksler"])
     return d
 
 
-def resmi_degerleri_denetle(degerler) -> None:
-    if not isinstance(degerler, list) or len(degerler) > AY_SAYISI:
-        raise ValueError(f"resmi en çok {AY_SAYISI} aylık bir liste olmalı")
+def endeksleri_denetle(endeksler) -> None:
+    if not isinstance(endeksler, list):
+        raise ValueError("resmi endeksler liste olmalı")
+    for e in endeksler:
+        if not isinstance(e, dict) or set(e) != {"ad", "kurum", "seri", "degerler"}:
+            raise ValueError("resmi endeks {ad, kurum, seri, degerler} olmalı")
+        if not all(isinstance(e[k], str) and e[k] for k in ("ad", "kurum", "seri")) or not e["degerler"]:
+            raise ValueError("resmi endeksin adı, kurumu, serisi ve en az bir ayı olmalı")
+        resmi_degerleri_denetle(e["degerler"], ENDEKS_AY)
+
+
+def resmi_degerleri_denetle(degerler, en_cok: int = AY_SAYISI) -> None:
+    if not isinstance(degerler, list) or len(degerler) > en_cok:
+        raise ValueError(f"resmi en çok {en_cok} aylık bir liste olmalı")
     for r in degerler:
         if not isinstance(r, dict) or set(r) != {"ay", "deger"} or not re.fullmatch(r"\d{4}-\d{2}", str(r["ay"])):
             raise ValueError("resmi satırı {ay: YYYY-AA, deger} olmalı")

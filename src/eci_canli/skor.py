@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # Kaynak: sentiment-eci src/eci/score.py @ 1eafb83; değiştirirken eşdeğerlik testini güncelle
 """Canlı skorlayıcı: araştırma ``Scorer`` ile aynı gruplama, kesme ve softmax; p_pos 6 ondalığa yuvarlanır."""
 from __future__ import annotations

@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 49f13ea21028fc441e89acfdca1654e05800bb53
+# Kaynak: sentiment-eci @ 769539c6152e9a4839e9360ab9fd34061060aaae
 # v1 — 2026-12-11; canli-baslik-v2 değerlendirmesinden ÖNCE yazıldı (plan §16.9). Değişiklik yeni sürüm (v2) gerektirir.
 # Kural: normalize başlıkta [yabanci] terimlerinden biri geçiyor VE [turkiye] terimlerinden hiçbiri geçmiyorsa başlık dışlanır.
 # Eşleşme: Türkçe küçük harfe çevrilmiş başlıkta sözcük BAŞI eşleşmesi ("almanya" -> "almanya'da" eşleşir).
