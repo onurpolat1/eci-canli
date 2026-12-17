@@ -1,4 +1,4 @@
-# Kaynak: sentiment-eci @ 935b83e87f2f8ed5dcf314d9b1ed78810ff18e39
+# Kaynak: sentiment-eci @ 573728c40059bb0bfa404ee93a5c6d62e0dc8d33
 # Kaynak: sentiment-eci scripts/canli_v2_oynat.py @ 28d66b6; değiştirirken eşdeğerlik testini güncelle
 """canli-baslik-v2 ek süzgeçleri: şablon ve yabancı ekonomi (plan §16.9).
 

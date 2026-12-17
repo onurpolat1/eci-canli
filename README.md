@@ -20,7 +20,7 @@ Bu repodaki kod bir araştırma reposundan eşitleme betiğiyle kopyalanır; de�
 
 | Dosya | Zaman | İş |
 |---|---|---|
-| `guncelle.yml` | 10 dakikada bir | yeni haberleri işler, `veri` dalına yazar, sayfayı yayımlar |
+| `guncelle.yml` | 15 dakikada bir dış zamanlayıcıyla (`workflow_dispatch`); yedek olarak saatte bir | yeni haberleri işler, `veri` dalına yazar, sayfayı yayımlar |
 | `yayinla.yml` | `guncelle` çağırır; elle de çalışır | sayfayı GitHub Pages'e gönderir |
 | `gunluk.yml` | her gün 06:20 TSİ | kesinleşen günü `gunluk.csv`'ye ekler |
 | `resmi.yml` | ayın 5'i ve 20'si | resmi endeksleri EVDS'ten çeker |
@@ -34,6 +34,7 @@ GitHub zamanlanmış işleri geciktirebilir ya da atlayabilir. `guncelle` ve `re
 2. Settings → Pages → Source: **GitHub Actions**.
 3. Settings → Secrets and variables → Actions → New repository secret: adı `EVDS_API_KEY`. Yalnızca `resmi.yml` kullanır; yoksa diğer işler etkilenmez.
 4. Actions → Güncelle → Run workflow.
+5. Dış zamanlayıcı (ör. cron-job.org), 15 dakikada bir `guncelle.yml` için `workflow_dispatch` isteği gönderir. Anahtarın yetkisi yalnızca bu repo ve yalnızca `Actions: Read and write` olmalıdır; anahtar repoya yazılmaz.
 
 Parametre ya da liste değişirse eski durum geçersiz olur ("parametre değişti; durum yeniden kurulmalı"); `veri` dalı yeniden doldurulur.
 

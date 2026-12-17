@@ -1,7 +1,7 @@
 name: Güncelle
 on:
   schedule:
-    - cron: "7,17,27,37,47,57 * * * *"
+    - cron: "43 * * * *" # yedek; asıl tetikleyici 15 dakikada bir dışarıdan workflow_dispatch
   workflow_dispatch:
 permissions:
   contents: read
